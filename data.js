@@ -2301,7 +2301,11 @@ const SEED = {
     run('2026-11-28', '09:00', 'Easy', 5.02, '31:11', 142, 163,
       'First run since 16 Nov, after a sickness bug (21-22 Nov) and a cough and cold (from 25 Nov). Planned as an easy 5 km at HR under 130 on the flat. Ran 5.02 km in Richmond at a Saturday 9:00 start in 31:11, 6:13/km (6:11 moving), flat (2 m of climbing). Avg HR 142 (max 163): 91% in Z3, under a minute above. Cadence 171, stride 0.94 m: continuous running, no walking. Harder than planned (about 12 bpm over the cap), but about 1.14 m per heartbeat on the flat. Recovery HR 36',
       'Above the planned HR cap (avg 142 vs under 130), a few days after a cold', TOR,
-      { title: 'Richmond upon Thames Running', loc: 'Richmond upon Thames', asc: 2, cal: 426, sweat: 244, cad: 171, stride: 0.94, moving: '31:04', best: '4:44', zones: Z('0:11', '1:50', '28:26', '0:26', '0:12') })
+      { title: 'Richmond upon Thames Running', loc: 'Richmond upon Thames', asc: 2, cal: 426, sweat: 244, cad: 171, stride: 0.94, moving: '31:04', best: '4:44', zones: Z('0:11', '1:50', '28:26', '0:26', '0:12') }),
+    run('2026-11-30', '19:29', 'Easy', 5.0, '45:46', 110, 131,
+      'Planned easy 5-6 km at HR under 134 on the flat, two days after the Richmond 5 km. 5.00 km in 45:46 at 9:09/km (9:08 moving), 64 m of climbing. Avg HR 110 (max 131): 83% in Z2, 15% in Z1, nothing in Z3, so properly easy this time. Cadence 157, mostly running. About 1.00 m per heartbeat on a gently hilly route, up from 0.80 on 16 Nov. Resting HR 42 that morning',
+      '', TOR,
+      { title: 'Bath and North East Somerset Running', asc: 64, cal: 366, sweat: 331, cad: 157, stride: 0.69, moving: '45:43', best: '7:28', zones: Z('7:09', '38:14', '0:00', '0:00', '0:00') })
   ],
   goals: [
     { id: 'g1', event: 'Half marathon', distKm: 21.0975, race: 'Great Bristol Run', date: '2027-05-09', target: '1:45:00', notes: '' },
@@ -2364,7 +2368,7 @@ const SEED = {
     { id: 's41', date: '2026-11-27', session: 'Rest', details: 'Cough and cold. Gentle stretching only if you feel like it', fuel: "Fluids and normal meals." },
     { id: 's42', date: '2026-11-28', km: 5, session: 'Easy 5 km, only if ready', details: 'Easy 5 km on the flat, HR under 130, not a parkrun effort. Only if the cough is clearly easing, no fever or aches, and resting HR is 43 or under. Stop if you feel worse. Done: 5.0 km in Richmond in 31:11, HR 142 (mostly Z3), harder than planned', fuel: "Normal breakfast. Water. Nothing needed during." },
     { id: 's43', date: '2026-11-29', session: 'Rest', details: '', fuel: "Normal meals." },
-    { id: 's44', date: '2026-11-30', km: 6, session: 'Easy run, Z2', details: '5-6 km on the flat at HR 134 or below, if Saturday went fine', fuel: "None during." },
+    { id: 's44', date: '2026-11-30', km: 6, session: 'Easy run, Z2', details: '5-6 km on the flat at HR 134 or below, if Saturday went fine. Done: 5.0 km at HR 110, all Z2/Z1', fuel: "None during." },
     { id: 's45', date: '2026-12-01', session: 'Rest', details: '', fuel: "Normal meals." },
     { id: 's46', date: '2026-12-02', km: 6, session: 'Easy run + strides', details: '6 km Z2, then 4 x 100 m strides (quick but relaxed, walk back) if it feels good', fuel: "None during." },
     { id: 's47', date: '2026-12-03', session: 'Rest', details: '', fuel: "Normal meals." },
@@ -2447,7 +2451,7 @@ const SEED = {
   ],
   shoes: [
     { id: 'h1', name: 'Altra Olympus 275', status: 'Retired', km: 1004.9, asOf: '2026-10-14', notes: 'Garmin: 110 activities, 1,004.9 km (Garmin limit 1,000, exceeded). Earlier note said retired at ~1,013 km' },
-    { id: 'h2', name: 'Altra Torin 9', status: 'In use', km: 227.8, asOf: '2026-11-28', notes: 'In use since 11 Sep. Garmin: 30 activities, 227.8 km at 28 Nov (Garmin limit 1,000). Includes a 6.61 km walk on 11 Oct that is not logged as a run' },
+    { id: 'h2', name: 'Altra Torin 9', status: 'In use', km: 232.8, asOf: '2026-11-30', notes: 'In use since 11 Sep. Garmin: 31 activities, 232.8 km at 30 Nov (Garmin limit 1,000). Includes a 6.61 km walk on 11 Oct that is not logged as a run' },
     { id: 'h5', name: 'Vivobarefoot Primus Lite', status: 'Earlier', km: 527, asOf: '2026-10-14', notes: 'Garmin: 45 activities, 527.0 of 1,200 km, first use 12 Jan 2025. Worn for the 2025 PBs' },
     { id: 'h3', name: 'Altra Olympus 7', status: 'Considered', km: null, asOf: '', notes: 'Not chosen' },
     { id: 'h4', name: 'Altra Timp 6', status: 'Considered', km: null, asOf: '', notes: 'Not chosen' }
