@@ -2309,7 +2309,14 @@ const SEED = {
     run('2026-11-30', '19:29', 'Easy', 5.0, '45:46', 110, 131,
       'Planned easy 5-6 km at HR under 134 on the flat, two days after the Richmond 5 km. 5.00 km in 45:46 at 9:09/km (9:08 moving), 64 m of climbing. Avg HR 110 (max 131): 83% in Z2, 15% in Z1, nothing in Z3, so properly easy this time. Cadence 157, mostly running. About 1.00 m per heartbeat on a gently hilly route, up from 0.80 on 16 Nov. Resting HR 42 that morning',
       '', TOR,
-      { title: 'Bath and North East Somerset Running', asc: 64, cal: 366, sweat: 331, cad: 157, stride: 0.69, moving: '45:43', best: '7:28', zones: Z('7:09', '38:14', '0:00', '0:00', '0:00') })
+      { title: 'Bath and North East Somerset Running', asc: 64, cal: 366, sweat: 331, cad: 157, stride: 0.69, moving: '45:43', best: '7:28', zones: Z('7:09', '38:14', '0:00', '0:00', '0:00') }),
+    run('2026-12-02', '19:02', 'Easy + strides', 8.21, '1:22:54', 129, 156,
+      'Planned easy 6 km Z2, with the strides skipped because peak flow was down to 440. Felt good, so ran 6 km easy then 4 x 100 m strides with walk/jog recoveries, then a cool-down. 8.21 km in 1:23 (10:02/km moving), 108 m of climbing. Strides 26-30 s each (4:21, 4:57, 4:42, 4:34/km), max HR 149 in them. The easy 6 km was 10:24/km at HR 129 (max 148), cadence 140, so plenty of walking: about 0.75 m per heartbeat, down from 1.00 on Monday. Overall 70% in Z2, 28% in Z3. Resting HR 40 that morning',
+      'Strides run despite the advice to skip them while peak flow was low', TOR,
+      { title: 'Bath and North East Somerset - 100m repeats', asc: 108, cal: 829, sweat: 589, cad: 137, stride: 0.72, moving: '1:22:22', best: '3:56', zones: Z('0:11', '58:41', '24:00', '0:02', '0:00'),
+      laps: [lap('Warm up (easy 6 km)', '1:02:21', 6.00, '10:24', 129, 148, 140), lap('Stride 1', '0:26.1', 0.10, '4:21', 139, 144, 157), lap('Recovery', '1:03', 0.10, '10:34', 137, 148, 121),
+        lap('Stride 2', '0:29.7', 0.10, '4:57', 129, 141, 182), lap('Recovery', '0:58', 0.10, '9:41', 139, 148, 111), lap('Stride 3', '0:28.2', 0.10, '4:42', 138, 149, 166), lap('Recovery', '0:54', 0.10, '8:59', 150, 154, 114),
+        lap('Stride 4', '0:27.4', 0.10, '4:34', 142, 144, 167), lap('Recovery', '0:28', 0.10, '4:43', 150, 154, 186), lap('Cool down', '15:17', 1.42, '10:47', 126, 156, 122)] })
   ],
   goals: [
     { id: 'g1', event: 'Half marathon', distKm: 21.0975, race: 'Great Bristol Run', date: '2027-05-09', target: '1:45:00', notes: '' },
@@ -2374,7 +2381,7 @@ const SEED = {
     { id: 's43', date: '2026-11-29', session: 'Rest', details: '', fuel: "Normal meals." },
     { id: 's44', date: '2026-11-30', km: 6, session: 'Easy run, Z2', details: '5-6 km on the flat at HR 134 or below, if Saturday went fine. Done: 5.0 km at HR 110, all Z2/Z1', fuel: "None during." },
     { id: 's45', date: '2026-12-01', session: 'Rest', details: '', fuel: "Normal meals." },
-    { id: 's46', date: '2026-12-02', km: 6, session: 'Easy run + strides', details: '6 km Z2, then 4 x 100 m strides (quick but relaxed, walk back) if it feels good', fuel: "None during." },
+    { id: 's46', date: '2026-12-02', km: 6, session: 'Easy run + strides', details: '6 km Z2, then 4 x 100 m strides (quick but relaxed, walk back) if it feels good. Done: 6 km easy (HR 129) + 4 x 100 m strides, 8.2 km in all', fuel: "None during." },
     { id: 's47', date: '2026-12-03', session: 'Rest', details: '', fuel: "Normal meals." },
     { id: 's48', date: '2026-12-04', session: 'Yoga', details: '15-30 min, any length', fuel: "Normal meals, extra carbs at dinner before Saturday's long run." },
   ],
@@ -2455,7 +2462,7 @@ const SEED = {
   ],
   shoes: [
     { id: 'h1', name: 'Altra Olympus 275', status: 'Retired', km: 1004.9, asOf: '2026-10-14', notes: 'Garmin: 110 activities, 1,004.9 km (Garmin limit 1,000, exceeded). Earlier note said retired at ~1,013 km' },
-    { id: 'h2', name: 'Altra Torin 9', status: 'In use', km: 232.8, asOf: '2026-11-30', notes: 'In use since 11 Sep. Garmin: 31 activities, 232.8 km at 30 Nov (Garmin limit 1,000). Includes a 6.61 km walk on 11 Oct that is not logged as a run' },
+    { id: 'h2', name: 'Altra Torin 9', status: 'In use', km: 241.0, asOf: '2026-12-02', notes: 'In use since 11 Sep. Garmin: 32 activities, 241.0 km at 2 Dec (Garmin limit 1,000). Includes a 6.61 km walk on 11 Oct that is not logged as a run' },
     { id: 'h5', name: 'Vivobarefoot Primus Lite', status: 'Earlier', km: 527, asOf: '2026-10-14', notes: 'Garmin: 45 activities, 527.0 of 1,200 km, first use 12 Jan 2025. Worn for the 2025 PBs' },
     { id: 'h3', name: 'Altra Olympus 7', status: 'Considered', km: null, asOf: '', notes: 'Not chosen' },
     { id: 'h4', name: 'Altra Timp 6', status: 'Considered', km: null, asOf: '', notes: 'Not chosen' }
