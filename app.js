@@ -648,7 +648,7 @@ function renderCurriculum() {
 function renderMedia() {
   const M = db.media; if (!M) return;
   const items = M.items.slice().sort((a, b) => (b.finished || b.started || '') < (a.finished || a.started || '') ? -1 : 1), yr = today().slice(0, 4);
-  const stars = r => r ? '\u2605'.repeat(Math.round(r)) + '\u2606'.repeat(5 - Math.round(r)) + ' ' + r : '';
+  const stars = r => { if (!r) return ''; const f = Math.floor(r), h = r - f >= 0.5 ? 1 : 0; return '\u2605'.repeat(f) + (h ? '\u00bd' : '') + '\u2606'.repeat(5 - f - h) + ' ' + r; };
   const fin = items.filter(i => i.status === 'Finished'), thisYr = fin.filter(i => (i.finished || '').startsWith(yr)), rated = fin.filter(i => i.rating);
   const avg = rated.length ? rated.reduce((a, i) => a + i.rating, 0) / rated.length : 0;
   $('media-stats').innerHTML = items.length ? [[items.filter(i => i.status === 'Now').length, 'Now'], [thisYr.length, `Finished in ${yr}`], [fin.length, 'Finished in all'], [avg ? avg.toFixed(2) + ' / 5' : '-', 'Average rating'], [fin.reduce((a, i) => a + (i.pages || 0), 0).toLocaleString('en-GB'), 'Pages finished']].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${esc(l)}</span></div>`).join('') : '';
