@@ -2002,7 +2002,8 @@ const SEED = {
     ]
   },
   bp: [
-    { date: '2026-10-19', sys: 137, dia: 71, note: 'First entry, timing not recorded' }
+    { date: '2026-10-19', sys: 137, dia: 71, note: 'First entry, timing not recorded' },
+    { date: '2026-12-03', sys: 109, dia: 68, note: 'Timing not recorded' }
   ],
   meals: {
    "source": "Quick Roasting Tin",
