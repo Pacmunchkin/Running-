@@ -127,7 +127,7 @@ const SEED = {
      "wed": "5 x 1 km @ about 4:05-4:10, 1 min jog (moved from November)",
      "opt": "Fri yoga",
      "fuel": "Before: breakfast 2 h before. During: 1 gel at about 50 min. After: carbs + protein.",
-     "note": "First proper build week after November. Reps only if the weekend runs felt normal."
+     "note": "On hold from 3 Dec pending a medical check. First proper build week after November; reps only if the weekend runs felt normal."
     },
     {
      "start": "2026-12-12",
@@ -2384,7 +2384,8 @@ const SEED = {
     { id: 's45', date: '2026-12-01', session: 'Rest', details: '', fuel: "Normal meals." },
     { id: 's46', date: '2026-12-02', km: 6, session: 'Easy run + strides', details: '6 km Z2, then 4 x 100 m strides (quick but relaxed, walk back) if it feels good. Done: 6 km easy (HR 129) + 4 x 100 m strides, 8.2 km in all', fuel: "None during." },
     { id: 's47', date: '2026-12-03', session: 'Rest', details: '', fuel: "Normal meals." },
-    { id: 's48', date: '2026-12-04', session: 'Yoga', details: '15-30 min, any length', fuel: "Normal meals, extra carbs at dinner before Saturday's long run." },
+    { id: 's48', date: '2026-12-04', session: 'Rest (on hold for a medical check)', details: 'No training until a doctor has given the all-clear', fuel: "Normal meals." },
+    { id: 's49', date: '2026-12-05', session: 'On hold (medical check)', details: 'Long run paused until a doctor has given the all-clear. The plan restarts from there', fuel: "Normal meals." },
   ],
   estimates: [
     { date: '2026-09-09', vdot: 43.1, gap: { g1: 1.136, g2: 1.052, g3: 1.014 }, est: { g1: [7020, 7140], g2: [2925, 3000], g3: [1370, 1385] },
