@@ -943,6 +943,8 @@ function renderGarden() {
   $('garden-spares').innerHTML = (G.spares || []).map(s => `<li>${esc(s)}</li>`).join('');
   $('garden-site').innerHTML = (G.site || []).map(s => `<li>${esc(s)}</li>`).join('');
   $('garden-principles').innerHTML = (G.principles || []).map(s => `<li>${esc(s)}</li>`).join('');
+  if ($('garden-winter')) $('garden-winter').innerHTML = '<table><thead><tr><th>Bed</th><th>Over winter</th><th>In the ground</th><th>Harvest or flowers</th></tr></thead><tbody>' +
+    (G.winter || []).map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(x => `<td class="notes">${esc(x)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
   $('garden-succession').innerHTML = '<table><thead><tr><th>Area</th><th>Spring</th><th>Summer</th><th>Autumn and winter</th></tr></thead><tbody>' +
     (G.succession || []).map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(x => `<td class="notes">${esc(x)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
 }
