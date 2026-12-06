@@ -608,7 +608,7 @@ function renderHome() {
   }
   // garden
   const G = db.garden;
-  if (G) { const nj = G.jobs[0]; cards.push(card('garden', 'Garden', kv([['Plot', `${esc(G.plot)}, ${G.crops.length} varieties`], ['Next job', `${esc(nj[0])}: ${esc(nj[1].split('. ')[0])}`]]))); }
+  if (G) { const nj = gardenNow(G); cards.push(card('garden', 'Garden', kv([['Plot', `${esc(G.plot)}, ${G.crops.length} varieties`], ['Next job', nj ? `${esc(nj[0])}: ${esc(nj[1].split('. ')[0])}` : '']]))); }
   // packing
   const P = db.packing;
   if (P) {
@@ -707,8 +707,8 @@ function renderJournal() {
   const raceDays = new Set((db.goals || []).map(g => g.date));
   (LP.checkpoints || []).filter(c => !raceDays.has(c.date)).forEach(c => items.push({ d: c.date, text: c.what, kind: 'task', src: 'Running checkpoint' }));
   (LP.phases || []).forEach(p => items.push({ d: p.start, text: `Training phase starts: ${p.name}`, kind: 'note', src: 'Running plan' }));
-  const G = db.garden; if (G) (G.jobs || []).forEach(j => { const m = MON.indexOf(j[0].replace(/^Late /, '').slice(0, 3)); if (m < 0) return;
-    const season = +((G.intro || '').match(/20\d\d/) || [t.slice(0, 4)])[0], y = season + (j[0].startsWith('Nov') ? 0 : 0); items.push({ d: `${y}-${String(m + 1).padStart(2, '0')}`, text: `Garden: ${j[1].split('. ')[0]}`, kind: 'task', src: 'Garden' }); });
+  const G = db.garden; if (G) { const season = +((G.intro || '').match(/20\d\d/) || [t.slice(0, 4)])[0];
+    (G.schedule || []).forEach(r => { const m = MON.indexOf(r[0]); if (m < 0) return; [1, 2, 3].forEach(k => { if (r[k]) items.push({ d: `${season}-${String(m + 1).padStart(2, '0')}-${['05', '15', '25'][k - 1]}`, text: `Garden: ${r[k].split('. ')[0]}`, kind: 'task', src: 'Garden' }); }); }); }
   const start = new Date(+t.slice(0, 4), +t.slice(5, 7) - 1, 1), months = Array.from({ length: 12 }, (_, k) => { const x = new Date(start.getFullYear(), start.getMonth() + k, 1); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}`; });
   const mark = x => x.done ? '&times;' : x.kind === 'task' ? '&bull;' : x.kind === 'note' ? '&ndash;' : '&#9675;';
   $('fl-grid').innerHTML = months.map(m => {
@@ -924,19 +924,21 @@ function renderGarden() {
   $('garden-intro').textContent = `${G.plot} plot. ${G.intro}`;
   const famLabel = id => (G.families.find(f => f.id === id) || {}).label || id;
   const S = 90, pad = 16, W = 5 * S + pad * 2, C = G.compass || {}, top = 18;
-  $('garden-layout').innerHTML = `<svg viewBox="0 0 ${W} ${5 * S + top + 18}" role="img" aria-label="Garden layout, 5 by 5 metres, south at the top">` +
+  const zb = (G.zones || []).length ? 16 : 0;
+  $('garden-layout').innerHTML = `<svg viewBox="0 0 ${W} ${5 * S + top + 18 + zb}" role="img" aria-label="Garden layout, 5 by 5 metres, south at the top">` +
     `<text x="${W / 2}" y="12" text-anchor="middle" class="gl">${esc(C.top)}</text><text x="${W / 2}" y="${5 * S + top + 14}" text-anchor="middle" class="gl">${esc(C.bottom)}</text>` +
     `<text x="11" y="${top + 5 * S / 2}" class="gl" transform="rotate(-90 11 ${top + 5 * S / 2})" text-anchor="middle">${esc(C.left)}</text><text x="${W - 5}" y="${top + 5 * S / 2}" class="gl" transform="rotate(90 ${W - 5} ${top + 5 * S / 2})" text-anchor="middle">${esc(C.right)}</text>` +
-    G.layout.map(r => `<rect x="${pad + r.x * S}" y="${top + r.y * S}" width="${r.w * S - 2}" height="${r.h * S - 2}" rx="4" class="gf gf-${r.f}"><title>${esc(r.t)} (${(r.w * r.h).toFixed(1)} m2)</title></rect>` +
+    (G.zones || []).map(z => `<text x="${pad + (z.x + z.w / 2) * S}" y="${5 * S + top + 30}" text-anchor="middle" class="gl">Zone ${z.z}</text>`).join('') + G.layout.map(r => `<rect x="${pad + r.x * S}" y="${top + r.y * S}" width="${r.w * S - 2}" height="${r.h * S - 2}" rx="4" class="gf gf-${r.f}"><title>${esc(r.t)} (${(r.w * r.h).toFixed(1)} m2)</title></rect>` +
       `<foreignObject x="${pad + r.x * S + 3}" y="${top + r.y * S + 3}" width="${r.w * S - 8}" height="${r.h * S - 8}"><div xmlns="http://www.w3.org/1999/xhtml" class="gt${r.h > r.w * 2 ? ' gtv' : ''}">${esc(r.t)}</div></foreignObject>`).join('') + '</svg>';
   $('garden-legend').innerHTML = G.families.map(f => `<span class="gk"><i class="gf gf-${f.id}"></i>${esc(f.label)}</span>`).join(' ');
   $('garden-layout-note').textContent = G.layoutNote;
   const M = 'JFMAMJJASOND'.split('');
   $('garden-cal').innerHTML = `<table class="cal"><thead><tr><th>Crop</th>${M.map(m => `<th>${m}</th>`).join('')}</tr></thead><tbody>` +
-    G.crops.map(c => `<tr><td>${esc(c.n)}</td>${M.map((_, i) => { const m = i + 1; return `<td>${c.m.includes(m) ? '<i class="cI"></i>' : ''}${c.p.includes(m) ? '<i class="cO"></i>' : ''}${c.h.includes(m) ? '<i class="cH"></i>' : ''}</td>`; }).join('')}</tr>`).join('') + '</tbody></table>';
-  $('garden-crops').innerHTML = '<table><thead><tr><th>Variety</th><th>Group</th><th>Space</th><th>Notes</th></tr></thead><tbody>' +
-    G.crops.map(c => `<tr><td><b>${esc(c.n)}</b></td><td class="notes">${esc(famLabel(c.fam))}</td><td class="notes">${esc(c.sp)}</td><td class="notes">${esc(c.note)}</td></tr>`).join('') + '</tbody></table>';
-  $('garden-jobs').innerHTML = '<table><tbody>' + G.jobs.map(j => `<tr><td><b>${esc(j[0])}</b></td><td class="notes">${esc(j[1])}</td></tr>`).join('') + '</tbody></table>';
+    G.crops.map(c => `<tr><td>${c.z ? `<span class="zn">${c.z === 'Pots' ? 'P' : 'Z' + c.z}</span> ` : ''}${esc(c.n)}</td>${M.map((_, i) => { const m = i + 1; return `<td>${c.m.includes(m) ? '<i class="cI"></i>' : ''}${c.p.includes(m) ? '<i class="cO"></i>' : ''}${c.h.includes(m) ? '<i class="cH"></i>' : ''}</td>`; }).join('')}</tr>`).join('') + '</tbody></table>';
+  $('garden-crops').innerHTML = '<table><thead><tr><th>Variety</th><th>Zone</th><th>Group</th><th>Space</th><th>Notes</th></tr></thead><tbody>' +
+    G.crops.map(c => `<tr><td><b>${esc(c.n)}</b></td><td>${esc(c.z === 'Pots' ? 'Pots' : c.z ? 'Zone ' + c.z : '')}</td><td class="notes">${esc(famLabel(c.fam))}</td><td class="notes">${esc(c.sp)}</td><td class="notes">${esc(c.note)}</td></tr>`).join('') + '</tbody></table>';
+  const cur = gardenNow(G);
+  $('garden-jobs').innerHTML = '<table class="sched"><thead><tr><th>Month</th><th>Early (1-10)</th><th>Mid (11-20)</th><th>Late (21-end)</th></tr></thead><tbody>' + (G.schedule || []).map(r => `<tr><td><b>${esc(r[0])}</b></td>${[1, 2, 3].map(k => `<td data-l="${['Early', 'Mid', 'Late'][k - 1]}" class="notes${cur && cur[2] === r[0] && cur[3] === k ? ' now' : ''}">${esc(r[k])}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
   $('garden-rotation').textContent = G.rotation;
   $('garden-modules').innerHTML = '<table><thead><tr><th>Crop</th><th>Module and seeds</th><th>Time in modules</th><th>Notes and spares</th></tr></thead><tbody>' +
     (G.modules || []).map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(x => `<td class="notes">${esc(x)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
@@ -947,6 +949,14 @@ function renderGarden() {
     (G.winter || []).map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(x => `<td class="notes">${esc(x)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
   $('garden-succession').innerHTML = '<table><thead><tr><th>Area</th><th>Spring</th><th>Summer</th><th>Autumn and winter</th></tr></thead><tbody>' +
     (G.succession || []).map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(x => `<td class="notes">${esc(x)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
+}
+function gardenNow(G) {
+  const S = G.schedule || [], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; if (!S.length) return null;
+  const td = today(), season = +((G.intro || '').match(/20\d\d/) || [td.slice(0, 4)])[0];
+  let mi = +td.slice(5, 7) - 1, k = +td.slice(8, 10) <= 10 ? 1 : +td.slice(8, 10) <= 20 ? 2 : 3;
+  if (+td.slice(0, 4) < season) { mi = 0; k = 1; }
+  const r = S.find(x => MON.indexOf(x[0]) === mi) || S[0];
+  return [`${r[0]} (${['early', 'mid', 'late'][k - 1]})`, r[k], r[0], k];
 }
 function renderMeals() {
   const M = db.meals; if (!M) return;
