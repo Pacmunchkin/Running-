@@ -608,7 +608,7 @@ function renderHome() {
   }
   // garden
   const G = db.garden;
-  if (G) { const nj = gardenNow(G); cards.push(card('garden', 'Garden', kv([['Plot', `${esc(G.plot)}, ${G.crops.length} varieties`], ['Next job', nj ? `${esc(nj[0])}: ${esc(nj[1].split('. ')[0])}` : '']]))); }
+  if (G) { const nj = gardenNow(G); cards.push(card('garden', 'Garden', kv([['Plot', `${esc(G.plot)}, ${G.crops.length} varieties`], ['Next job', nj ? `${esc(nj[0])}: ${esc(nj[1])}` : '']]))); }
   // packing
   const P = db.packing;
   if (P) {
@@ -708,7 +708,7 @@ function renderJournal() {
   (LP.checkpoints || []).filter(c => !raceDays.has(c.date)).forEach(c => items.push({ d: c.date, text: c.what, kind: 'task', src: 'Running checkpoint' }));
   (LP.phases || []).forEach(p => items.push({ d: p.start, text: `Training phase starts: ${p.name}`, kind: 'note', src: 'Running plan' }));
   const G = db.garden; if (G) { const season = +((G.intro || '').match(/20\d\d/) || [t.slice(0, 4)])[0];
-    (G.schedule || []).forEach(r => { const m = MON.indexOf(r[0]); if (m < 0) return; [1, 2, 3].forEach(k => { if (r[k]) items.push({ d: `${season}-${String(m + 1).padStart(2, '0')}-${['05', '15', '25'][k - 1]}`, text: `Garden: ${r[k].split('. ')[0]}`, kind: 'task', src: 'Garden' }); }); }); }
+    (G.schedule || []).forEach(r => { const m = MON.indexOf(r[0]); if (m < 0) return; [1, 2, 3].forEach(k => { if (r[k] && gjFirst(r[k])) items.push({ d: `${season}-${String(m + 1).padStart(2, '0')}-${['05', '15', '25'][k - 1]}`, text: `Garden: ${gjFirst(r[k])}`, kind: 'task', src: 'Garden' }); }); }); }
   const start = new Date(+t.slice(0, 4), +t.slice(5, 7) - 1, 1), months = Array.from({ length: 12 }, (_, k) => { const x = new Date(start.getFullYear(), start.getMonth() + k, 1); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}`; });
   const mark = x => x.done ? '&times;' : x.kind === 'task' ? '&bull;' : x.kind === 'note' ? '&ndash;' : '&#9675;';
   $('fl-grid').innerHTML = months.map(m => {
@@ -938,7 +938,7 @@ function renderGarden() {
   $('garden-crops').innerHTML = '<table><thead><tr><th>Variety</th><th>Zone</th><th>Group</th><th>Space</th><th>Notes</th></tr></thead><tbody>' +
     G.crops.map(c => `<tr><td><b>${esc(c.n)}</b></td><td>${esc(c.z === 'Pots' ? 'Pots' : c.z ? 'Zone ' + c.z : '')}</td><td class="notes">${esc(famLabel(c.fam))}</td><td class="notes">${esc(c.sp)}</td><td class="notes">${esc(c.note)}</td></tr>`).join('') + '</tbody></table>';
   const cur = gardenNow(G);
-  $('garden-jobs').innerHTML = '<table class="sched"><thead><tr><th>Month</th><th>Early (1-10)</th><th>Mid (11-20)</th><th>Late (21-end)</th></tr></thead><tbody>' + (G.schedule || []).map(r => `<tr><td><b>${esc(r[0])}</b></td>${[1, 2, 3].map(k => `<td data-l="${['Early', 'Mid', 'Late'][k - 1]}" class="notes${cur && cur[2] === r[0] && cur[3] === k ? ' now' : ''}">${esc(r[k])}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
+  $('garden-jobs').innerHTML = '<table class="sched"><thead><tr><th>Month</th><th>Early (1-10)</th><th>Mid (11-20)</th><th>Late (21-end)</th></tr></thead><tbody>' + (G.schedule || []).map(r => `<tr><td><b>${esc(r[0])}</b></td>${[1, 2, 3].map(k => `<td data-l="${['Early', 'Mid', 'Late'][k - 1]}" class="notes${cur && cur[2] === r[0] && cur[3] === k ? ' now' : ''}">${typeof r[k] === 'string' ? esc(r[k]) : GJ.filter(([j]) => r[k] && r[k][j]).map(([j, l]) => `<div class="gj"><span class="gjt gj-${j}">${l}</span> ${esc(r[k][j])}</div>`).join('')}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
   $('garden-rotation').textContent = G.rotation;
   $('garden-modules').innerHTML = '<table><thead><tr><th>Crop</th><th>Module and seeds</th><th>Time in modules</th><th>Notes and spares</th></tr></thead><tbody>' +
     (G.modules || []).map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(x => `<td class="notes">${esc(x)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
@@ -950,13 +950,16 @@ function renderGarden() {
   $('garden-succession').innerHTML = '<table><thead><tr><th>Area</th><th>Spring</th><th>Summer</th><th>Autumn and winter</th></tr></thead><tbody>' +
     (G.succession || []).map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(x => `<td class="notes">${esc(x)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
 }
+const GJ = [['s', 'Sow'], ['t', 'Transplant'], ['h', 'Harvest'], ['o', 'Other']];
+const gjText = c => typeof c === 'string' ? c : GJ.filter(([k]) => c && c[k]).map(([k, l]) => `${l}: ${c[k]}`).join(' ');
+const gjFirst = c => typeof c === 'string' ? c.split('. ')[0] : (GJ.map(([k, l]) => c && c[k] && !/from 20\d\d/.test(c[k]) ? `${l}: ${c[k].split('. ')[0]}` : '').find(Boolean) || '');
 function gardenNow(G) {
   const S = G.schedule || [], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; if (!S.length) return null;
   const td = today(), season = +((G.intro || '').match(/20\d\d/) || [td.slice(0, 4)])[0];
   let mi = +td.slice(5, 7) - 1, k = +td.slice(8, 10) <= 10 ? 1 : +td.slice(8, 10) <= 20 ? 2 : 3;
   if (+td.slice(0, 4) < season) { mi = 0; k = 1; }
   const r = S.find(x => MON.indexOf(x[0]) === mi) || S[0];
-  return [`${r[0]} (${['early', 'mid', 'late'][k - 1]})`, r[k], r[0], k];
+  return [`${r[0]} (${['early', 'mid', 'late'][k - 1]})`, gjFirst(r[k]), r[0], k];
 }
 function renderMeals() {
   const M = db.meals; if (!M) return;
