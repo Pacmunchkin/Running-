@@ -2321,6 +2321,12 @@ const SEED = {
       laps: [lap('Warm up (easy 6 km)', '1:02:21', 6.00, '10:24', 129, 148, 140), lap('Stride 1', '0:26.1', 0.10, '4:21', 139, 144, 157), lap('Recovery', '1:03', 0.10, '10:34', 137, 148, 121),
         lap('Stride 2', '0:29.7', 0.10, '4:57', 129, 141, 182), lap('Recovery', '0:58', 0.10, '9:41', 139, 148, 111), lap('Stride 3', '0:28.2', 0.10, '4:42', 138, 149, 166), lap('Recovery', '0:54', 0.10, '8:59', 150, 154, 114),
         lap('Stride 4', '0:27.4', 0.10, '4:34', 142, 144, 167), lap('Recovery', '0:28', 0.10, '4:43', 150, 154, 186), lap('Cool down', '15:17', 1.42, '10:47', 126, 156, 122)] })
+,
+    run('2026-12-07', '19:17', 'Easy by feel', 4.98, '53:37', 108, 143,
+      'First run after the medical check, by feel with HR targets paused. 4.98 km in 53:37 (10:46/km), 66 m of climbing, cadence 150. Very gentle: first half 10:57/km at HR 98, second half 10:35/km at HR 118 (max 143). 84% in Z1-Z2, 6% in Z3. Resting HR 44 that morning. HR from 7 Dec is not comparable with earlier runs',
+      '', TOR,
+      { title: 'Bath and North East Somerset Running', asc: 66, cal: 395, sweat: 321, cad: 150, stride: 0.62, moving: '53:36', best: '8:07', zones: Z('13:40', '32:02', '3:31', '0:00', '0:00'),
+      laps: [lap('1', '27:30', 2.51, '10:57', 98, 127, 150), lap('2', '26:07', 2.47, '10:35', 118, 143, 150)] })
   ],
   goals: [
     { id: 'g1', event: 'Half marathon', distKm: 21.0975, race: 'Great Bristol Run', date: '2027-05-09', target: '1:45:00', notes: '' },
@@ -2390,7 +2396,7 @@ const SEED = {
     { id: 's48', date: '2026-12-04', session: 'Rest', details: 'Medical check done. Back to running on Monday', fuel: "Normal meals." },
     { id: 's49', date: '2026-12-05', session: 'Rest', details: '', fuel: "Normal meals." },
     { id: 's50', date: '2026-12-06', session: 'Rest', details: '', fuel: "Normal meals." },
-    { id: 's51', date: '2026-12-07', km: 5, session: 'Easy run by feel', details: '5 km on the flat at a chatty pace (full sentences). Ignore HR for now. Stop and walk if you feel palpitations, dizziness or unusual breathlessness', fuel: "None during." },
+    { id: 's51', date: '2026-12-07', km: 5, session: 'Easy run by feel', details: '5 km on the flat at a chatty pace (full sentences). Ignore HR for now. Stop and walk if you feel palpitations, dizziness or unusual breathlessness. Done: 4.98 km in 53:37, very easy, no problems reported', fuel: "None during." },
     { id: 's52', date: '2026-12-08', session: 'Rest', details: '', fuel: "Normal meals." },
     { id: 's53', date: '2026-12-09', km: 6, session: 'Easy run by feel', details: '5-6 km on the flat at a chatty pace, if Monday felt normal', fuel: "None during." },
     { id: 's54', date: '2026-12-10', session: 'Rest', details: '', fuel: "Normal meals." },
@@ -2474,7 +2480,7 @@ const SEED = {
   ],
   shoes: [
     { id: 'h1', name: 'Altra Olympus 275', status: 'Retired', km: 1004.9, asOf: '2026-10-14', notes: 'Garmin: 110 activities, 1,004.9 km (Garmin limit 1,000, exceeded). Earlier note said retired at ~1,013 km' },
-    { id: 'h2', name: 'Altra Torin 9', status: 'In use', km: 241.0, asOf: '2026-12-02', notes: 'In use since 11 Sep. Garmin: 32 activities, 241.0 km at 2 Dec (Garmin limit 1,000). Includes a 6.61 km walk on 11 Oct that is not logged as a run' },
+    { id: 'h2', name: 'Altra Torin 9', status: 'In use', km: 246.0, asOf: '2026-12-07', notes: 'In use since 11 Sep. Garmin: 33 activities, 246.0 km at 7 Dec (Garmin limit 1,000). Includes a 6.61 km walk on 11 Oct that is not logged as a run' },
     { id: 'h5', name: 'Vivobarefoot Primus Lite', status: 'Earlier', km: 527, asOf: '2026-10-14', notes: 'Garmin: 45 activities, 527.0 of 1,200 km, first use 12 Jan 2025. Worn for the 2025 PBs' },
     { id: 'h3', name: 'Altra Olympus 7', status: 'Considered', km: null, asOf: '', notes: 'Not chosen' },
     { id: 'h4', name: 'Altra Timp 6', status: 'Considered', km: null, asOf: '', notes: 'Not chosen' }
