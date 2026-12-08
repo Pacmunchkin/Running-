@@ -947,6 +947,8 @@ function renderGarden() {
   $('garden-principles').innerHTML = (G.principles || []).map(s => `<li>${esc(s)}</li>`).join('');
   if ($('garden-winter')) $('garden-winter').innerHTML = '<table><thead><tr><th>Bed</th><th>Over winter</th><th>In the ground</th><th>Harvest or flowers</th></tr></thead><tbody>' +
     (G.winter || []).map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(x => `<td class="notes">${esc(x)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
+  if ($('garden-relay')) $('garden-relay').innerHTML = '<table class="sched relay"><thead><tr><th>Bed</th><th>Gap or clearing</th><th>Next crop</th><th>Sow modules</th><th>Plant out</th></tr></thead><tbody>' +
+    (G.relay || []).map(r => `<tr><td><b>${esc(r[0])}</b></td><td class="notes" data-l="Gap">${esc(r[1])}</td><td data-l="Next">${esc(r[2])}</td><td data-l="Sow"><b>${esc(r[3])}</b></td><td class="notes" data-l="Plant out">${esc(r[4])}</td></tr>`).join('') + '</tbody></table>';
   $('garden-succession').innerHTML = '<table><thead><tr><th>Area</th><th>Spring</th><th>Summer</th><th>Autumn and winter</th></tr></thead><tbody>' +
     (G.succession || []).map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(x => `<td class="notes">${esc(x)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
 }
