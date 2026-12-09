@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#12151c">
 <!-- bump ?v= on every deploy so browsers never mix old and new files -->
-<link rel="stylesheet" href="style.css?v=208">
+<link rel="stylesheet" href="style.css?v=209">
 </head>
 <body>
 <div class="layout">
@@ -372,6 +372,12 @@
 
   <div data-panel="garden" hidden>
     <section class="card">
+      <h2>Jobs through the year</h2>
+      <p class="muted">Each month split into early, mid and late, with jobs grouped as sow, transplant, harvest and other. The current slot is highlighted.</p>
+      <div class="table-wrap" id="garden-jobs"></div>
+      <p class="muted" id="garden-rotation"></p>
+    </section>
+    <section class="card">
       <h2>Garden plan</h2>
       <p class="muted" id="garden-intro"></p>
       <div id="garden-layout" class="chart garden"></div>
@@ -407,12 +413,6 @@
     <section class="card">
       <h2>Varieties</h2>
       <div class="table-wrap" id="garden-crops"></div>
-    </section>
-    <section class="card">
-      <h2>Jobs through the year</h2>
-      <p class="muted">Each month split into early, mid and late, with jobs grouped as sow, transplant, harvest and other. The current slot is highlighted.</p>
-      <div class="table-wrap" id="garden-jobs"></div>
-      <p class="muted" id="garden-rotation"></p>
     </section>
   </div>
 
@@ -495,7 +495,7 @@
 
 </div>
 </div>
-<script src="data.js?v=208"></script>
-<script src="app.js?v=208"></script>
+<script src="data.js?v=209"></script>
+<script src="app.js?v=209"></script>
 </body>
 </html>
