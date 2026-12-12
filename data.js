@@ -2337,7 +2337,12 @@ const SEED = {
       'Second run back, easy by feel. 5.79 km in 51:10 (8:51/km, moving 8:41/km), 54 m of climbing, cadence 154. Faster than Monday (10:46/km) at a lower average HR (102 vs 108) and max only 118. 93% in Z1-Z2, nothing above. Resting HR 41 that morning',
       '', TOR,
       { title: 'Bath and North East Somerset Running', asc: 54, cal: 409, sweat: 344, cad: 154, stride: 0.74, moving: '50:13', best: '6:13', zones: Z('17:53', '30:39', '0:00', '0:00', '0:00'),
-      laps: [] })
+      laps: [] }),
+    run('2026-12-12', '07:10', 'Long run, easy by feel', 9.83, '1:30:08', 109, 133,
+      'First long run back. 9.83 km in 1:30:08 (9:10/km, moving 8:53/km), 76 m of climbing, cadence 153. Negative split: first 5 km 10:02/km at HR 105, last 4.83 km 8:16/km at HR 115 (max 129). 95% in Z1-Z2, nothing above. Resting HR 39 on 11 Dec. Best pace 3:15/km is a GPS glitch',
+      '', TOR,
+      { title: 'Bath and North East Somerset Running', asc: 76, cal: 721, sweat: 543, cad: 153, stride: 0.71, moving: '1:27:15', best: '6:55', zones: Z('15:04', '1:11:49', '0:00', '0:00', '0:00'),
+      laps: [lap('1', '50:12', 5.00, '10:02', 105, 133, 145), lap('2', '39:56', 4.83, '8:16', 115, 129, 163)] })
   ],
   goals: [
     { id: 'g1', event: 'Half marathon', distKm: 21.0975, race: 'Great Bristol Run', date: '2027-05-09', target: '1:45:00', notes: '' },
@@ -2412,7 +2417,7 @@ const SEED = {
     { id: 's53', date: '2026-12-09', km: 6, session: 'Easy run by feel', details: '5-6 km on the flat at a chatty pace, if Monday felt normal. Done: 5.79 km in 51:10, avg HR 102, max 118', fuel: "None during." },
     { id: 's54', date: '2026-12-10', session: 'Rest', details: '', fuel: "Normal meals." },
     { id: 's55', date: '2026-12-11', session: 'Rest or yoga', details: 'Runners yoga, 20-30 min', fuel: "Normal meals." },
-    { id: 's56', date: '2026-12-12', km: 9, session: 'Long run, easy by feel', details: '8-10 km at a chatty pace. Walk breaks are fine', fuel: "None during." },
+    { id: 's56', date: '2026-12-12', km: 9, session: 'Long run, easy by feel', details: '8-10 km at a chatty pace. Walk breaks are fine. Done: 9.83 km in 1:30:08, avg HR 109, max 133', fuel: "None during." },
   ],
   estimates: [
     { date: '2026-09-09', vdot: 43.1, gap: { g1: 1.136, g2: 1.052, g3: 1.014 }, est: { g1: [7020, 7140], g2: [2925, 3000], g3: [1370, 1385] },
@@ -2491,7 +2496,7 @@ const SEED = {
   ],
   shoes: [
     { id: 'h1', name: 'Altra Olympus 275', status: 'Retired', km: 1004.9, asOf: '2026-10-14', notes: 'Garmin: 110 activities, 1,004.9 km (Garmin limit 1,000, exceeded). Earlier note said retired at ~1,013 km' },
-    { id: 'h2', name: 'Altra Torin 9', status: 'In use', km: 251.8, asOf: '2026-12-09', notes: 'In use since 11 Sep. Garmin: 34 activities, 251.8 km at 9 Dec (Garmin limit 1,000). Includes a 6.61 km walk on 11 Oct that is not logged as a run' },
+    { id: 'h2', name: 'Altra Torin 9', status: 'In use', km: 261.6, asOf: '2026-12-12', notes: 'In use since 11 Sep. Garmin: 35 activities, 261.6 km at 12 Dec (Garmin limit 1,000). Includes a 6.61 km walk on 11 Oct that is not logged as a run' },
     { id: 'h5', name: 'Vivobarefoot Primus Lite', status: 'Earlier', km: 527, asOf: '2026-10-14', notes: 'Garmin: 45 activities, 527.0 of 1,200 km, first use 12 Jan 2025. Worn for the 2025 PBs' },
     { id: 'h3', name: 'Altra Olympus 7', status: 'Considered', km: null, asOf: '', notes: 'Not chosen' },
     { id: 'h4', name: 'Altra Timp 6', status: 'Considered', km: null, asOf: '', notes: 'Not chosen' }
