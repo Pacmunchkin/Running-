@@ -136,7 +136,7 @@ const SEED = {
      "km": 24,
      "long": 9,
      "sat": "Long run 8-10 km, easy by feel. Ran 9.83 km at HR 109, 9:10/km, negative split",
-     "sun": "Rest or very easy 4 km",
+     "sun": "Rest or very easy 4 km. Ran 4.16 km at HR 102, 8:50/km",
      "mon": "Easy 6 km by feel",
      "wed": "Easy 6 km + 4 x 100 m strides (relaxed, walk back) if it feels good",
      "opt": "Fri yoga",
@@ -2344,7 +2344,12 @@ const SEED = {
       'First long run back. 9.83 km in 1:30:08 (9:10/km, moving 8:53/km), 76 m of climbing, cadence 153. Negative split: first 5 km 10:02/km at HR 105, last 4.83 km 8:16/km at HR 115 (max 129). 95% in Z1-Z2, nothing above. Resting HR 39 on 11 Dec. Best pace 3:15/km is a GPS glitch',
       '', TOR,
       { title: 'Bath and North East Somerset Running', asc: 76, cal: 721, sweat: 543, cad: 153, stride: 0.71, moving: '1:27:15', best: '6:55', zones: Z('15:04', '1:11:49', '0:00', '0:00', '0:00'),
-      laps: [lap('1', '50:12', 5.00, '10:02', 105, 133, 145), lap('2', '39:56', 4.83, '8:16', 115, 129, 163)] })
+      laps: [lap('1', '50:12', 5.00, '10:02', 105, 133, 145), lap('2', '39:56', 4.83, '8:16', 115, 129, 163)] }),
+    run('2026-12-13', '08:07', 'Recovery', 4.16, '36:42', 102, 116,
+      'Very easy recovery the morning after the 9.8 km long run. 4.16 km in 36:42 (8:50/km, moving 8:47/km), 54 m of climbing, cadence 160. 97% in Z1-Z2, max HR 116. Resting HR 39 that morning',
+      '', TOR,
+      { title: 'Bath and North East Somerset Running', asc: 54, cal: 290, sweat: 206, cad: 160, stride: 0.71, moving: '36:33', best: '7:28', zones: Z('16:08', '20:02', '0:00', '0:00', '0:00'),
+      laps: [lap('1', '17:54', 2.00, '8:58', 99, 111, 158), lap('2', '18:48', 2.16, '8:42', 104, 116, 162)] })
   ],
   goals: [
     { id: 'g1', event: 'Half marathon', distKm: 21.0975, race: 'Great Bristol Run', date: '2027-05-09', target: '1:45:00', notes: '' },
@@ -2420,7 +2425,7 @@ const SEED = {
     { id: 's54', date: '2026-12-10', session: 'Rest', details: '', fuel: "Normal meals." },
     { id: 's55', date: '2026-12-11', session: 'Rest or yoga', details: 'Runners yoga, 20-30 min', fuel: "Normal meals." },
     { id: 's56', date: '2026-12-12', km: 9, session: 'Long run, easy by feel', details: '8-10 km at a chatty pace. Walk breaks are fine. Done: 9.83 km in 1:30:08, avg HR 109, max 133', fuel: "None during." },
-    { id: 's57', date: '2026-12-13', km: 4, session: 'Rest or very easy run', details: 'Rest, or 4 km very easy on the flat if the legs feel fresh', fuel: "Normal meals." },
+    { id: 's57', date: '2026-12-13', km: 4, session: 'Rest or very easy run', details: 'Rest, or 4 km very easy on the flat if the legs feel fresh. Done: 4.16 km in 36:42, avg HR 102, max 116', fuel: "Normal meals." },
     { id: 's58', date: '2026-12-14', km: 6, session: 'Easy run by feel', details: '6 km at a chatty pace', fuel: "None during." },
     { id: 's59', date: '2026-12-15', session: 'Rest', details: '', fuel: "Normal meals." },
     { id: 's60', date: '2026-12-16', km: 6, session: 'Easy run + strides', details: '6 km easy, then 4 x 100 m strides (relaxed and smooth, walk back) if Monday felt normal', fuel: "None during." },
@@ -2504,7 +2509,7 @@ const SEED = {
   ],
   shoes: [
     { id: 'h1', name: 'Altra Olympus 275', status: 'Retired', km: 1004.9, asOf: '2026-10-14', notes: 'Garmin: 110 activities, 1,004.9 km (Garmin limit 1,000, exceeded). Earlier note said retired at ~1,013 km' },
-    { id: 'h2', name: 'Altra Torin 9', status: 'In use', km: 261.6, asOf: '2026-12-12', notes: 'In use since 11 Sep. Garmin: 35 activities, 261.6 km at 12 Dec (Garmin limit 1,000). Includes a 6.61 km walk on 11 Oct that is not logged as a run' },
+    { id: 'h2', name: 'Altra Torin 9', status: 'In use', km: 265.8, asOf: '2026-12-13', notes: 'In use since 11 Sep. Garmin: 36 activities, 265.8 km at 13 Dec (Garmin limit 1,000). Includes a 6.61 km walk on 11 Oct that is not logged as a run' },
     { id: 'h5', name: 'Vivobarefoot Primus Lite', status: 'Earlier', km: 527, asOf: '2026-10-14', notes: 'Garmin: 45 activities, 527.0 of 1,200 km, first use 12 Jan 2025. Worn for the 2025 PBs' },
     { id: 'h3', name: 'Altra Olympus 7', status: 'Considered', km: null, asOf: '', notes: 'Not chosen' },
     { id: 'h4', name: 'Altra Timp 6', status: 'Considered', km: null, asOf: '', notes: 'Not chosen' }
