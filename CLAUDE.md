@@ -10,6 +10,7 @@ Data lives in `data.js`. Rendering is in `app.js`, `index.html` and `style.css`.
 - Leave card and loyalty numbers out. Use family roles, not names.
 - Keep private health details (episodes, medication) off the site and out of third-party services. Use neutral wording.
 - When media is logged, add it to the site's media log and to Achriom too (and FilmEase for films).
+- Films matter less to the user than TV, books and music. The 6 films rated 8/10 in FilmEase (The Departed, Goodfellas and others) came from the site's setup, not real opinions. Don't use them to judge taste.
 - Only log things as they are newly watched, read or heard. Don't backfill past seasons or old favourites, and don't ask for ratings of things seen before. Shows to watch out for go in as "Want to", so the monthly TV check can track their release dates.
 
 ## TV calendar (user's rule, 14 Dec 2026)
