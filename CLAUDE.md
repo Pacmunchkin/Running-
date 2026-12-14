@@ -1,0 +1,21 @@
+# Working notes for Claude sessions
+
+This repo is the user's personal tracking site ("the hub"), published with GitHub Pages.
+Data lives in `data.js`. Rendering is in `app.js`, `index.html` and `style.css`.
+
+## Workflow
+- Every change comes through chat. Edit the files, check the site headless (no page errors on any tab), commit, push and reply.
+- Bump the `?v=N` cache-busting number in `index.html` on every deploy.
+- "Just take the data as you find it." Log runs, weight, resting HR, peak flow, BP, receipts, media, yoga and food as given.
+- Leave card and loyalty numbers out. Use family roles, not names.
+- Keep private health details (episodes, medication) off the site and out of third-party services. Use neutral wording.
+- When media is logged, add it to the site's media log and to Achriom too (and FilmEase for films).
+
+## TV calendar (user's rule, 14 Dec 2026)
+- Google Calendar named **"TV"**: `c_b763e61f1d920b5069853da2205d14a5571e1e1e75aaebc039d9e268c5018ef5@group.calendar.google.com`
+- Add **only the first episode of each new season or series**, as an all-day event marked free, titled
+  `<Show> – Season N starts`, with the channel or service in the description. The user uses it as a prompt to set the DVR.
+- Do **not** add weekly episodes or finales. Check for duplicates first.
+- The existing Only Murders in the Building S6 weekly entries (Dec 2026 – Jan 2027) were added before this rule. Leave them as they are.
+- Source for air dates: https://www.pogdesign.co.uk/cat/ (`/cat/M-YYYY` for other months).
+- A monthly scheduled task ("Monthly TV check", 1st of each month) runs this check.
