@@ -654,8 +654,11 @@ function renderMedia() {
   $('media-stats').innerHTML = items.length ? [[items.filter(i => i.status === 'Now').length, 'Now'], [thisYr.length, `Finished in ${yr}`], [fin.length, 'Finished in all'], [avg ? avg.toFixed(2) + ' / 5' : '-', 'Average rating'], [fin.reduce((a, i) => a + (i.pages || 0), 0).toLocaleString('en-GB'), 'Pages finished']].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${esc(l)}</span></div>`).join('') : '';
   const q = ($('media-search').value || '').toLowerCase(), ft = $('media-type').value, fs = $('media-status').value;
   const list = items.filter(i => (!q || [i.title, i.creator, i.review, i.tags, i.series].join(' ').toLowerCase().includes(q)) && (!ft || i.type === ft) && (!fs || i.status === fs));
+  const shown = M.types.filter(t => items.some(i => i.type === t));
+  $('media-key').innerHTML = shown.map(t => `<button type="button" class="mkey mt-${mtKey(t)}${ft === t ? ' on' : ''}" data-t="${esc(t)}"><span class="mtag">${esc(t)}</span> ${items.filter(i => i.type === t).length}</button>`).join('');
+  $('media-key').querySelectorAll('button').forEach(b => b.onclick = () => { $('media-type').value = $('media-type').value === b.dataset.t ? '' : b.dataset.t; renderMedia(); });
   $('media-list').innerHTML = !items.length ? '<p class="muted">Nothing here yet. Tell me what you are reading, watching or listening to, what you think of it, and a rating out of 5, and I will add it.</p>' :
-    list.length ? '<div class="media">' + list.map(i => `<div class="mediacard"><div class="mh"><b>${esc(i.title)}</b> <span class="muted">${esc(i.type)}${i.creator ? ', ' + esc(i.creator) : ''}${i.series ? ' (' + esc(i.series) + ')' : ''}</span></div>` +
+    list.length ? '<div class="media">' + list.map(i => `<div class="mediacard mt-${mtKey(i.type)}"><div class="mh"><span class="mtag">${esc(i.type)}</span> <b>${esc(i.title)}</b> <span class="muted">${i.creator ? esc(i.creator) : ''}${i.series ? ' (' + esc(i.series) + ')' : ''}</span></div>` +
       `<div class="ms"><span class="st st-${i.status === 'Finished' ? 'OK' : i.status === 'Now' ? 'Watch' : i.status === 'Gave up' ? 'Low' : 'High'}">${esc(i.status)}</span> <span class="stars">${stars(i.rating)}</span> <span class="muted">${i.finished ? fmtDate(i.finished) : i.started ? 'started ' + fmtDate(i.started) : ''}</span></div>` +
       (i.highlight ? `<div class="best">\u2605 ${esc(i.highlight)}</div>` : '') + (i.pages || i.year ? `<div class="muted">${[i.pages ? i.pages + ' pages' : '', i.year || ''].filter(Boolean).join(', ')}</div>` : '') + (i.tags ? `<div class="tags">${esc(i.tags)}</div>` : '') + (i.review ? `<p>${esc(i.review)}</p>` : '') + '</div>').join('') + '</div>' : '<p class="muted">Nothing matches.</p>';
   $('media-search').oninput = renderMedia; $('media-type').onchange = renderMedia; $('media-status').onchange = renderMedia;
@@ -991,6 +994,7 @@ function renderMeals() {
     '<p class="muted">Shopping amounts and method summaries in my own words, based on The Quick Roasting Tin by Rukmini Iyer. Amounts are rounded to what you would buy. See the book for the exact quantities and full method.</p>';
   $('meals-standing').innerHTML = '<table><thead><tr><th>Meal</th><th>What</th></tr></thead><tbody>' + M.standing.map(m => `<tr><td><b>${esc(m.meal)}</b></td><td class="notes">${esc(m.what)}</td></tr>`).join('') + '</tbody></table>';
 }
+const mtKey = t => String(t || 'Other').toLowerCase().replace(/[^a-z]/g, '');
 const gbp = v => '£' + v.toFixed(2);
 function renderShop() {
   const S = db.shop; if (!S || !S.orders.length) return;
