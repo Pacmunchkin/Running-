@@ -10,7 +10,7 @@ Data lives in `data.js`. Rendering is in `app.js`, `index.html` and `style.css`.
 - Leave card and loyalty numbers out. Use family roles, not names.
 - Keep private health details (episodes, medication) off the site and out of third-party services. Use neutral wording.
 - When media is logged, add it to the site's media log and to Achriom too (and FilmEase for films).
-- Films matter less to the user than TV, books and music. The 6 films rated 8/10 in FilmEase (The Departed, Goodfellas and others) came from the site's setup, not real opinions. Don't use them to judge taste.
+- Films: little time for them in 2026, but the user wants to watch more in 2027. TV is watched with the user's wife, so recommend shared, comedy-mystery-ensemble TV. Books and films are solo, so film picks should follow the user's reading taste (solitary, obsessive minds, folklore, dark literary mysteries) rather than the TV taste. The 6 films rated 8/10 in FilmEase (The Departed, Goodfellas and others) came from the site's setup, not real opinions. The connector can't delete them (FilmEase needs a rating or a status on every film), so ignore them.
 - Only log things as they are newly watched, read or heard. Don't backfill past seasons or old favourites, and don't ask for ratings of things seen before. Shows to watch out for go in as "Want to", so the monthly TV check can track their release dates.
 
 ## TV calendar (user's rule, 14 Dec 2026)
