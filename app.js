@@ -917,6 +917,11 @@ function renderFoodLog() {
 }
 function renderFuelRecipes() {
   const R = db.fuelRecipes || [];
+  const PL = db.playlists || { lists: [] };
+  if ($('c-playlists')) {
+    $('c-playlists-intro').textContent = PL.intro || '';
+    $('c-playlists').innerHTML = PL.lists.map(p => `<h3>${esc(p.name)} <span class="muted">${esc(p.use)}</span></h3><p>${esc(p.style)}</p><p class="muted">${esc(p.fit)}</p><details><summary>${p.tracks.length} tracks</summary><ol>${p.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol></details>`).join('') + (PL.shared ? `<p class="muted">${esc(PL.shared)}</p>` : '');
+  }
   $('c-fuelrec').innerHTML = R.map(r => `<h3>${esc(r.name)} <span class="muted">${esc(r.per)}</span></h3><p class="muted">Targets: ${esc(r.targets)}</p><h4>Ingredients</h4><ul>${r.ingredients.map(i => `<li>${esc(i)}</li>`).join('')}</ul><h4>Method</h4><ol>${r.method.map(i => `<li>${esc(i)}</li>`).join('')}</ol>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ''}`).join('');
 }
 function renderGarden() {
