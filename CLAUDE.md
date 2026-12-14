@@ -23,3 +23,7 @@ Data lives in `data.js`. Rendering is in `app.js`, `index.html` and `style.css`.
 
 ## Evening meals
 - Each recipe week shows once on the page, with every order date in its heading. When a week is repeated, add the new order to `meals.weeks` as before. The page merges it, so don't add a separate "round" section.
+
+## Music
+- Albums go in the media log as Music, with a `released` date, and the page sorts them by it. Get release dates from MusicBrainz (with a User-Agent, under 1 request a second) or the iTunes search API.
+- For "what have I missed" questions, the user rates albumoftheyear.org. It blocks direct fetches, so use web search restricted to that domain (genre pages such as /genre/23-post-punk/2026/, /genre/3-hip-hop/2026/ and /genre/13-noise-rock/2026/).
