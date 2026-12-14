@@ -647,7 +647,7 @@ function renderCurriculum() {
 }
 function renderMedia() {
   const M = db.media; if (!M) return;
-  const items = M.items.slice().sort((a, b) => (b.finished || b.started || '') < (a.finished || a.started || '') ? -1 : 1), yr = today().slice(0, 4);
+  const mkey = i => i.finished || i.started || i.released || '', items = M.items.slice().sort((a, b) => mkey(b) < mkey(a) ? -1 : mkey(b) > mkey(a) ? 1 : 0), yr = today().slice(0, 4);
   const stars = r => { if (!r) return ''; const f = Math.floor(r), h = r - f >= 0.5 ? 1 : 0; return '\u2605'.repeat(f) + (h ? '\u00bd' : '') + '\u2606'.repeat(5 - f - h) + ' ' + r; };
   const fin = items.filter(i => i.status === 'Finished'), thisYr = fin.filter(i => (i.finished || '').startsWith(yr)), rated = fin.filter(i => i.rating);
   const avg = rated.length ? rated.reduce((a, i) => a + i.rating, 0) / rated.length : 0;
@@ -659,7 +659,7 @@ function renderMedia() {
   $('media-key').querySelectorAll('button').forEach(b => b.onclick = () => { $('media-type').value = $('media-type').value === b.dataset.t ? '' : b.dataset.t; renderMedia(); });
   $('media-list').innerHTML = !items.length ? '<p class="muted">Nothing here yet. Tell me what you are reading, watching or listening to, what you think of it, and a rating out of 5, and I will add it.</p>' :
     list.length ? '<div class="media">' + list.map(i => `<div class="mediacard mt-${mtKey(i.type)}"><div class="mh"><span class="mtag">${esc(i.type)}</span> <b>${esc(i.title)}</b> <span class="muted">${i.creator ? esc(i.creator) : ''}${i.series ? ' (' + esc(i.series) + ')' : ''}</span></div>` +
-      `<div class="ms"><span class="st st-${i.status === 'Finished' ? 'OK' : i.status === 'Now' ? 'Watch' : i.status === 'Gave up' ? 'Low' : 'High'}">${esc(i.status)}</span> <span class="stars">${stars(i.rating)}</span> <span class="muted">${i.finished ? fmtDate(i.finished) : i.started ? 'started ' + fmtDate(i.started) : ''}</span></div>` +
+      `<div class="ms"><span class="st st-${i.status === 'Finished' ? 'OK' : i.status === 'Now' ? 'Watch' : i.status === 'Gave up' ? 'Low' : 'High'}">${esc(i.status)}</span> <span class="stars">${stars(i.rating)}</span> <span class="muted">${i.finished ? fmtDate(i.finished) : i.started ? 'started ' + fmtDate(i.started) : i.released ? 'released ' + fmtDate(i.released) : ''}</span></div>` +
       (i.highlight ? `<div class="best">\u2605 ${esc(i.highlight)}</div>` : '') + (i.pages || i.year ? `<div class="muted">${[i.pages ? i.pages + ' pages' : '', i.year || ''].filter(Boolean).join(', ')}</div>` : '') + (i.tags ? `<div class="tags">${esc(i.tags)}</div>` : '') + (i.review ? `<p>${esc(i.review)}</p>` : '') + '</div>').join('') + '</div>' : '<p class="muted">Nothing matches.</p>';
   $('media-search').oninput = renderMedia; $('media-type').onchange = renderMedia; $('media-status').onchange = renderMedia;
   if (!$('media-type').options.length) { $('media-type').innerHTML = '<option value="">All types</option>' + M.types.map(t => `<option>${esc(t)}</option>`).join(''); $('media-status').innerHTML = '<option value="">All</option>' + M.statuses.map(t => `<option>${esc(t)}</option>`).join(''); $('media-type').value = ft; $('media-status').value = fs; }
