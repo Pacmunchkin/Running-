@@ -19,3 +19,6 @@ Data lives in `data.js`. Rendering is in `app.js`, `index.html` and `style.css`.
 - The existing Only Murders in the Building S6 weekly entries (Dec 2026 – Jan 2027) were added before this rule. Leave them as they are.
 - Source for air dates: https://www.pogdesign.co.uk/cat/ (`/cat/M-YYYY` for other months).
 - A monthly scheduled task ("Monthly TV check", 1st of each month) runs this check.
+
+## Evening meals
+- Each recipe week shows once on the page, with every order date in its heading. When a week is repeated, add the new order to `meals.weeks` as before. The page merges it, so don't add a separate "round" section.
