@@ -2446,7 +2446,7 @@ const SEED = {
     { id: 's60', date: '2026-12-16', km: 6, session: 'Easy run + strides', details: '6 km easy, then 4 x 100 m strides (relaxed and smooth, walk back) if Monday felt normal. Moved to Thursday 17 Dec. Done: 8.24 km in 1:14:00 with the strides at 4:37 to 5:03/km, avg HR 98', fuel: "None during." },
     { id: 's61', date: '2026-12-17', session: 'Rest', details: 'Swapped with Wednesday: ran the strides session today', fuel: "Normal meals." },
     { id: 's62', date: '2026-12-18', session: 'Rest or yoga', details: 'Runners yoga, 20-30 min', fuel: "Normal meals." },
-    { id: 's63', date: '2026-12-19', km: 11, session: 'Long run, easy by feel', details: '11-12 km at a chatty pace. Walk breaks are fine. Only one rest day after Thursday, so stop at 10 km if the legs feel heavy', fuel: "Breakfast 2 h before. Take 1 gel at about 50 min, as it will be over an hour. Carbs + protein after." },
+    { id: 's63', date: '2026-12-19', km: 11, session: 'Long run, easy by feel', details: '11.5 km out and back, on the watch as two steps: Out 5.75 km, then Back 5.75 km. Chatty pace, walk breaks are fine. Only one rest day after Thursday, so cut it short if the legs feel heavy', fuel: "Breakfast 2 h before. Take 1 gel at about 50 min, as it will be over an hour. Carbs + protein after." },
     { id: 's64', date: '2026-12-20', km: 5, session: 'Recovery run', details: '5 km very easy, or rest if the legs are tired', fuel: "Normal meals." },
   ],
   estimates: [
