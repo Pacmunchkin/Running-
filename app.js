@@ -1073,7 +1073,7 @@ function renderTrends() {
       fmt: v => v.toFixed(1), axisFmt: v => v, steps: [2, 5, 10], label: 'Longest run each week' });
 
   // 2. easy-run efficiency (speed in m/min per beat per minute)
-  const eff = type => runs.filter(r => r.type === type && r.hr).sort((a, b) => a.date < b.date ? -1 : 1).map(r => {
+  const eff = type => runs.filter(r => (type === 'Easy' ? /^Easy/.test(r.type) : r.type === type) && r.hr).sort((a, b) => a.date < b.date ? -1 : 1).map(r => {
     const v = (1000 / (r.secs / r.km / 60)) / r.hr;
     return { t: parseD(r.date).getTime(), v, tip: `${fmtDate(r.date)}: ${fmtPace(r.secs, r.km)} at avg HR ${r.hr}, efficiency ${v.toFixed(2)}` };
   });
