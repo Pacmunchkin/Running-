@@ -2450,7 +2450,7 @@ const SEED = {
     { id: 's64', date: '2026-12-20', km: 5, session: 'Recovery run', details: '5 km very easy, or rest if the legs are tired', fuel: "Normal meals." },
     { id: 's65', date: '2026-12-21', km: 7, session: 'Easy run', details: '7 km easy, last 10 min steady (a few words at a time) if it feels good', fuel: "None during." },
     { id: 's66', date: '2026-12-22', session: 'Rest', details: '', fuel: "Normal meals." },
-    { id: 's67', date: '2026-12-23', km: 9, session: '5 x 1 km at 10K effort', details: 'On the watch: 15 min warm-up with 2-3 strides, 5 x 1 km at 10K effort by feel with 2 min jog, 10 min cool-down. First quality session since November. Pace from the reps updates the race estimates', fuel: "Breakfast or lunch 2-3 h before. Carbs + protein after." },
+    { id: 's67', date: '2026-12-23', km: 9, session: '5 x 1 km at 10K effort', details: 'On the watch: warm-up with 2-3 strides (change it to 2.5 km in Garmin Connect, the distance to the flat 1 km loop), 5 x 1 km at 10K effort by feel with 2 min jog, 10 min cool-down. First quality session since November. Pace from the reps updates the race estimates', fuel: "Breakfast or lunch 2-3 h before. Carbs + protein after." },
     { id: 's68', date: '2026-12-24', session: 'Rest or easy 5 km', details: 'Optional easy 5 km', fuel: "Normal meals." },
   ],
   estimates: [

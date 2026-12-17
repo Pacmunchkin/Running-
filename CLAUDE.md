@@ -32,3 +32,7 @@ Data lives in `data.js`. Rendering is in `app.js`, `index.html` and `style.css`.
 ## Garmin data (Running Workout connector)
 - Runs: `list_activities` and `get_activity_details`. Resting HR, sleep, stress, Body Battery and steps: `get_wellness_summary`. Use these when the user asks, rather than asking them to paste.
 - Weight and peak flow aren't in Garmin. The user sends those.
+
+## Routes
+- The user's interval loop is a flat 1 km loop, 2.5 km from home. For rep sessions there, make the warm-up (with strides) 2.5 km and the cool-down 2.5 km, so the watch steps match the route.
+- Running Workout's free plan allows 4 workouts per rolling 30 days. The connector can't edit a workout, only delete and recreate it, and that uses another slot. For small changes, the user edits the workout in Garmin Connect.
