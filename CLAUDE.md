@@ -30,6 +30,15 @@ Data lives in `data.js`. Rendering is in `app.js`, `index.html` and `style.css`.
 - Albums go in the media log as Music, with a `released` date, and the page sorts them by it. Get release dates from MusicBrainz (with a User-Agent, under 1 request a second) or the iTunes search API.
 - For "what have I missed" questions, the user rates albumoftheyear.org. It blocks direct fetches, so use web search restricted to that domain (genre pages such as /genre/23-post-punk/2026/, /genre/3-hip-hop/2026/ and /genre/13-noise-rock/2026/).
 
+### Monthly playlists (user's rules, 22 Dec 2026)
+In 2027 the user will ask each month for a Spotify playlist of that month's new releases. Rules:
+- Mainly UK and Ireland. Add some European, Australian, New Zealand and rest-of-world artists. Keep US artists to a minimum.
+- An equal mix of male and female artists.
+- Pick interesting, unique, unusual and musically complex tracks.
+- Use a wide mix of genres.
+- Only include tracks released that month where the date can be confirmed. Label any you couldn't date, and cite the sources.
+- Spotify: `create_playlist`, then `add_playlist_items`. If adding fails with a permissions error, the user reconnects the connector and asks again.
+
 ## Garmin data (Running Workout connector)
 - Runs: `list_activities` and `get_activity_details`. Resting HR, sleep, stress, Body Battery and steps: `get_wellness_summary`. Use these when the user asks, rather than asking them to paste.
 - Weight and peak flow aren't in Garmin. The user sends those.
