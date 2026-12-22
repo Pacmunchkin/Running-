@@ -31,7 +31,8 @@ Data lives in `data.js`. Rendering is in `app.js`, `index.html` and `style.css`.
 - For "what have I missed" questions, the user rates albumoftheyear.org. It blocks direct fetches, so use web search restricted to that domain (genre pages such as /genre/23-post-punk/2026/, /genre/3-hip-hop/2026/ and /genre/13-noise-rock/2026/).
 
 ### Monthly playlists (user's rules, 22 Dec 2026)
-In 2027 the user will ask each month for a Spotify playlist of that month's new releases. Rules:
+On the 1st of each month (starting 1 Jan 2027, which covers December 2026) the user will ask for a Spotify playlist of the previous month's new releases. Rules:
+- Length: about 3 hours (roughly 45–50 tracks). At most 2–3 tracks per artist, and only 1 or 2 from any album, so there's plenty of variety. If a month is thin, fill up with releases from late in the month before rather than repeating artists, and label those.
 - Mainly UK and Ireland. Add some European, Australian, New Zealand and rest-of-world artists. Keep US artists to a minimum.
 - An equal mix of male and female artists.
 - Pick interesting, unique, unusual and musically complex tracks.
