@@ -33,6 +33,7 @@ Data lives in `data.js`. Rendering is in `app.js`, `index.html` and `style.css`.
 ### Monthly playlists (user's rules, 22 Dec 2026)
 On the 1st of each month (starting 1 Jan 2027, which covers December 2026) the user will ask for a Spotify playlist of the previous month's new releases. Rules:
 - Length: about 3 hours (roughly 45–50 tracks). At most 2–3 tracks per artist, and only 1 or 2 from any album, so there's plenty of variety. If a month is thin, fill up with releases from late in the month before rather than repeating artists, and label those.
+- December is the exception: few records come out, so the December playlist (made on 1 Jan) can be shorter or topped up from late November. Every other month should easily fill 3 hours.
 - Mainly UK and Ireland. Add some European, Australian, New Zealand and rest-of-world artists. Keep US artists to a minimum.
 - An equal mix of male and female artists.
 - Pick interesting, unique, unusual and musically complex tracks.
