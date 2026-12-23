@@ -2474,7 +2474,7 @@ const SEED = {
     { id: 's71', date: '2026-12-27', km: 5, session: 'Recovery run or rest', details: '5 km very easy, or rest if the legs are tired', fuel: "Normal meals." },
     { id: 's72', date: '2026-12-28', km: 7, session: 'Easy run', details: '7 km easy, last 10 min steady (a few words at a time) if it feels good. The run skipped on 21 Dec', fuel: "None during." },
     { id: 's73', date: '2026-12-29', session: 'Rest', details: '', fuel: "Normal meals." },
-    { id: 's74', date: '2026-12-30', km: 10, session: 'Split threshold: 2 x 10 min', details: 'At the flat 1 km loop: 2.5 km warm-up with 2-3 strides, 2 x 10 min at threshold with 2 min jog, 2.5 km cool-down. Threshold by feel: a few words at a time, comfortably hard, not a race. About 4:45-4:55/km. Ignore HR. Jog the recovery rather than standing', fuel: "Breakfast or lunch 2-3 h before. Carbs + protein after." },
+    { id: 's74', date: '2026-12-30', km: 10, session: 'Split threshold: 2 x 10 min', details: 'On the watch (pace guide 4:40-5:00/km on the threshold steps). At the flat 1 km loop: 2.5 km warm-up with 2-3 strides, 2 x 10 min at threshold with 2 min jog, 2.5 km cool-down. Threshold by feel: a few words at a time, comfortably hard, not a race. About 4:45-4:55/km. Ignore HR. Jog the recovery rather than standing', fuel: "Breakfast or lunch 2-3 h before. Carbs + protein after." },
     { id: 's75', date: '2026-12-31', session: 'Rest or easy 5 km', details: 'Optional easy 5 km', fuel: "Normal meals." },
     { id: 's76', date: '2027-01-01', session: 'Rest or yoga', details: 'Runners yoga, 20-30 min', fuel: "Normal meals." },
   ],
