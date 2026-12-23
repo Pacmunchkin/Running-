@@ -30,6 +30,9 @@ Data lives in `data.js`. Rendering is in `app.js`, `index.html` and `style.css`.
 - Albums go in the media log as Music, with a `released` date, and the page sorts them by it. Get release dates from MusicBrainz (with a User-Agent, under 1 request a second) or the iTunes search API.
 - For "what have I missed" questions, the user rates albumoftheyear.org. It blocks direct fetches, so use web search restricted to that domain (genre pages such as /genre/23-post-punk/2026/, /genre/3-hip-hop/2026/ and /genre/13-noise-rock/2026/).
 
+### Workout playlists (user's rule, 23 Dec 2026)
+- Interval and rep sessions: hard trance and drum & bass. Order the playlist to follow the session: warm-up (lighter, e.g. liquid DnB or melodic trance), the hard block for the reps (hard trance around 140-150 bpm, DnB around 170-175 bpm), then a calmer cool-down that stays in those genres (liquid or rolling DnB, slower trance). Lean UK where it's easy (DnB is mostly British).
+
 ### Monthly playlists (user's rules, 22 Dec 2026)
 On the 1st of each month (starting 1 Jan 2027, which covers December 2026) the user will ask for a Spotify playlist of the previous month's new releases. Rules:
 - Length: about 3 hours (roughly 45–50 tracks). At most 2–3 tracks per artist, and only 1 or 2 from any album, so there's plenty of variety. If a month is thin, fill up with releases from late in the month before rather than repeating artists, and label those.
