@@ -570,8 +570,26 @@ function renderNT() {
   }).join('') || '<p class="muted">Nothing matches.</p>';
   $('nt-search').oninput = renderNT; $('nt-filter').onchange = renderNT;
 }
+function renderWrapped() {
+  const W = db.wrapped, el = $('home-wrapped'); if (!W || !el) return;
+  const y = W.year, H = db.history || {}, cut = H.exportEnd || '';
+  const R = [...(H.runsAll || []).filter(r => +r[0].slice(0, 4) === y).map(r => ({ date: r[0], km: r[1], secs: r[2], asc: r[4] || 0 })),
+    ...db.runs.filter(r => r.date > cut && +r.date.slice(0, 4) === y).map(r => ({ date: r.date, km: r.km, secs: r.secs, asc: r.asc || 0 }))];
+  const km = R.reduce((a, r) => a + r.km, 0), hrs = R.reduce((a, r) => a + r.secs, 0) / 3600, asc = R.reduce((a, r) => a + r.asc, 0);
+  const M = {}; R.forEach(r => { const m = r.date.slice(0, 7); M[m] = (M[m] || 0) + r.km; });
+  const bm = Object.entries(M).sort((a, b) => b[1] - a[1])[0];
+  const mName = m => parseD(m + '-01').toLocaleDateString('en-GB', { month: 'long' });
+  const tiles = [['Runs', R.length], ['Kilometres', Math.round(km).toLocaleString('en-GB')], ['Hours on your feet', Math.round(hrs)],
+    ['Metres climbed', Math.round(asc).toLocaleString('en-GB')], ['Longest run', R.length ? Math.max(...R.map(r => r.km)).toFixed(1) + ' km' : '-'],
+    ['Biggest month', bm ? `${mName(bm[0])}, ${Math.round(bm[1])} km` : '-']];
+  el.innerHTML = `<h2>${y} Wrapped</h2><p class="muted">${esc(W.intro)}</p>` +
+    `<div class="stats small">${tiles.map(([l, v]) => `<div class="stat"><b>${esc(String(v))}</b><span>${esc(l)}</span></div>`).join('')}</div>` +
+    `<div class="wrap-grid">${W.sections.map(s => `<div class="wrap-sec"><h3>${esc(s.title)}</h3><ul>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+}
+
 function renderHome() {
   if (!$('home-grid')) return;
+  renderWrapped();
   const fd = d => parseD(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), last = arr => arr && arr.length ? arr[arr.length - 1] : null, t = today();
   $('home-date').textContent = `${parseD(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}. Click a card to open it.`;
   const kv = rows => '<div class="kv">' + rows.filter(r => r && r[1] != null && r[1] !== '').map(([k, v]) => `<div class="kvr"><span class="k">${esc(k)}</span><span class="v">${v}</span></div>`).join('') + '</div>';
