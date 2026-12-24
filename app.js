@@ -346,6 +346,7 @@ function renderBlock() {
   // quality work: rep/effort laps
   const lt = l => l.time.split(':').reduce((a, n) => a * 60 + +n, 0);
   const q = runs.map(r => {
+    if (r.type === 'Long' || /^(Easy|Recovery)/.test(r.type)) return null;
     const L = (r.laps || []).filter(l => /^(Rep \d|Effort|Out|Back)/.test(l.label) && !/abandoned/.test(l.label)); if (!L.length) return null;
     const T = L.reduce((a, l) => a + lt(l), 0), K = L.reduce((a, l) => a + l.km, 0);
     return { r, n: L.length, pace: secPerUnit(T / K), hr: L.reduce((a, l) => a + l.hr * lt(l), 0) / T };

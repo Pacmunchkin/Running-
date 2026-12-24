@@ -151,7 +151,7 @@ const SEED = {
      "long": 12,
      "sat": "Long run 11-12 km, easy by feel",
      "sun": "Recovery 5 km, very easy",
-     "mon": "Easy 7 km, last 10 min steady (a few words at a time) if it feels good",
+     "mon": "Easy 7 km, last 10 min steady (a few sentences at a time) if it feels good",
      "wed": "5 x 1 km at 10K effort by feel, 2 min jog",
      "opt": "Optional Thu: easy 5 km",
      "fuel": "Before: breakfast 2 h before. During: 1 gel at about 50 min if over an hour. After: carbs + protein.",
@@ -165,7 +165,7 @@ const SEED = {
      "long": 13,
      "sat": "Long run 13 km, easy by feel",
      "sun": "Recovery 5 km, very easy",
-     "mon": "Easy 7 km, last 10 min steady (a few words at a time) if it feels good",
+     "mon": "Easy 7 km, last 10 min steady (a few sentences at a time) if it feels good",
      "wed": "Split threshold 2 x 10 min at the loop, 2 min jog (on the watch)",
      "opt": "Optional Thu: easy 5 km",
      "fuel": "Before: breakfast 2 h before. During: 1 gel at about 50 min. After: carbs + protein.",
@@ -734,19 +734,19 @@ const SEED = {
     {
      "id": "hm1",
      "name": "HM build 1: aerobic base",
-     "focus": "Long run 14 to 19 km with a Z3 finish most weeks, Z3 steady Mondays with split threshold (15 to 25 min) from late November, progression runs, 1k reps, 3:1 weeks.",
+     "focus": "Planned as the aerobic base, but interrupted by fatigue, illness and a medical break. Restarted 7 Dec with easy running by feel, strides from 17 Dec, the first reps on 23 Dec and the first threshold on 30 Dec. Long run back to 13 km.",
      "start": "2026-11-07",
      "end": "2027-01-01",
      "weeks": 8,
-     "kmMin": 29,
-     "kmMax": 44,
-     "longMin": 12,
-     "longMax": 19
+     "kmMin": 11,
+     "kmMax": 40,
+     "longMin": 5,
+     "longMax": 17
     },
     {
      "id": "hm2",
      "name": "HM build 2: threshold and long run",
-     "focus": "Long run 18 to 22 km with 25 to 35 min of Z3, split threshold on Mondays (25 to 35 min total), a 10 km steady state and the first over/under.",
+     "focus": "Long run 14 to 22 km with a steady finish (15 to 35 min), split threshold on Mondays (15 to 25 min) then a 10 km steady state and the first over/under, Wednesday reps (1-1.2 km and 400 m). Effort cues, not HR.",
      "start": "2027-01-02",
      "end": "2027-02-26",
      "weeks": 8,
@@ -852,14 +852,14 @@ const SEED = {
      "longMax": 8
     }
    ],
-   "updated": "2026-12-05",
+   "updated": "2026-12-24",
    "assumptions": [
-    "From 7 Dec 2026, HR targets in this plan are paused. Z2 means easy (full sentences), Z3 means steady (a few words at a time), and reps go by effort. HR zones come back when I can recalibrate them from new runs.",
-    "Saturday becomes the long run from 7 Nov, because the long run is the biggest gap against your history. Every build-week long run has a deliberate Z3 finish (15 to 35 min in Z3, HR 135-154, after the Z2 part), and the Z4 tempo moves to Monday. Recovery weeks stay all easy.",
+    "From 7 Dec 2026, HR targets in this plan are paused and sessions go by effort: easy means full sentences, steady (the old Z3) means a few sentences, threshold means a few words at a time, and reps go by pace and effort. Weeks from 2 Jan are written this way; later phases still say Z2/Z3 and read the same. HR zones come back when I can recalibrate them from new runs.",
+    "Saturday becomes the long run from 7 Nov, because the long run is the biggest gap against your history. Every build-week long run has a deliberate steady finish (15 to 35 min after the easy part), and threshold work moves to Monday. Recovery weeks stay all easy.",
     "Four runs a week (Sat, Sun, Mon, Wed), Tue and Thu rest, Fri yoga. Peak weeks add an optional easy 5 km on Thursday. Daytime days off can host a longer trail run.",
     "Weekly km for 17 and 24 Oct are my estimates from your schedule (only the 27.3 km trail has a fixed distance). Every later week is a target.",
     "Recovery weeks follow a 3 build : 1 recovery pattern, at about 65 to 75% of the previous week. The 31 Oct week is the first one.",
-    "Rep and tempo paces start from where you are now (reps about 4:03/km) and move with each Wednesday update. Race-pace work uses the goal paces: HM 4:59, 10K 4:30, 5K 4:12.",
+    "Rep and tempo paces start from where you are now (5 x 1 km at 4:12/km on 23 Dec; reps 4:10-4:20, threshold about 4:45-4:55) and move after each session. Race-pace work uses the goal paces: HM 4:59, 10K 4:30, 5K 4:12.",
     "The 5K date in your list (26 Sep 2027) is a Sunday and parkrun is on Saturdays. The plan uses Sun 26 Sep. If the race is Sat 25 Sep, shift that final week back a day."
    ],
    "checkpoints": [
@@ -2465,14 +2465,14 @@ const SEED = {
     { id: 's62', date: '2026-12-18', session: 'Rest or yoga', details: 'Runners yoga, 20-30 min', fuel: "Normal meals." },
     { id: 's63', date: '2026-12-19', km: 11, session: 'Long run, easy by feel', details: '11.5 km out and back, on the watch as two steps: Out 5.75 km, then Back 5.75 km. Chatty pace, walk breaks are fine. Only one rest day after Thursday, so cut it short if the legs feel heavy. Done: 11.6 km in 1:31:22 (7:53/km), avg HR 107, max 120', fuel: "Breakfast 2 h before. Take 1 gel at about 50 min, as it will be over an hour. Carbs + protein after." },
     { id: 's64', date: '2026-12-20', km: 5, session: 'Recovery run', details: '5 km very easy, or rest if the legs are tired. Done: 5.38 km in 51:10 (9:31/km), avg HR 103', fuel: "Normal meals." },
-    { id: 's65', date: '2026-12-21', km: 7, session: 'Easy run', details: '7 km easy, last 10 min steady (a few words at a time) if it feels good. Skipped', fuel: "None during." },
+    { id: 's65', date: '2026-12-21', km: 7, session: 'Easy run', details: '7 km easy, last 10 min steady (a few sentences at a time) if it feels good. Skipped', fuel: "None during." },
     { id: 's66', date: '2026-12-22', session: 'Rest', details: '', fuel: "Normal meals." },
     { id: 's67', date: '2026-12-23', km: 9, session: '5 x 1 km at 10K effort', details: 'On the watch: warm-up with 2-3 strides (change it to 2.5 km in Garmin Connect, the distance to the flat 1 km loop), 5 x 1 km at 10K effort by feel with 2 min jog, 10 min cool-down. First quality session since November. Pace from the reps updates the race estimates. Done: reps 4:07, 4:07, 4:11, 4:20, 4:13 (avg 4:12/km), 11.12 km in all. Faster than 10K effort, closer to 5K effort', fuel: "Breakfast or lunch 2-3 h before. Carbs + protein after." },
     { id: 's68', date: '2026-12-24', session: 'Rest or easy 5 km', details: 'Optional easy 5 km', fuel: "Normal meals." },
     { id: 's69', date: '2026-12-25', session: 'Rest or yoga', details: 'Christmas Day. Runners yoga, 20-30 min, if you fancy it', fuel: "Enjoy the day." },
     { id: 's70', date: '2026-12-26', km: 13, session: 'Long run, easy by feel', details: '13 km out and back (6.5 km out, 6.5 km back), up from 11.6 km. Chatty pace, walk breaks are fine', fuel: "Breakfast 2 h before. 1 gel at about 50 min, water with you." },
     { id: 's71', date: '2026-12-27', km: 5, session: 'Recovery run or rest', details: '5 km very easy, or rest if the legs are tired', fuel: "Normal meals." },
-    { id: 's72', date: '2026-12-28', km: 7, session: 'Easy run', details: '7 km easy, last 10 min steady (a few words at a time) if it feels good. The run skipped on 21 Dec', fuel: "None during." },
+    { id: 's72', date: '2026-12-28', km: 7, session: 'Easy run', details: '7 km easy, last 10 min steady (a few sentences at a time) if it feels good. The run skipped on 21 Dec', fuel: "None during." },
     { id: 's73', date: '2026-12-29', session: 'Rest', details: '', fuel: "Normal meals." },
     { id: 's74', date: '2026-12-30', km: 10, session: 'Split threshold: 2 x 10 min', details: 'On the watch (pace guide 4:40-5:00/km on the threshold steps). At the flat 1 km loop: 2.5 km warm-up with 2-3 strides, 2 x 10 min at threshold with 2 min jog, 2.5 km cool-down. Threshold by feel: a few words at a time, comfortably hard, not a race. About 4:45-4:55/km. Ignore HR. Jog the recovery rather than standing', fuel: "Breakfast or lunch 2-3 h before. Carbs + protein after." },
     { id: 's75', date: '2026-12-31', session: 'Rest or easy 5 km', details: 'Optional easy 5 km', fuel: "Normal meals." },
@@ -2493,6 +2493,27 @@ const SEED = {
       basis: '5 x 1 km, avg 4:12/km, 2 min standing recoveries, first quality session after a break of about three weeks (restarted 7 Dec). Pace-based; HR from 7 Dec is not comparable with earlier runs' }
   ],
   reviews: [
+    { id: 'v3', date: '2026-12-24', title: 'Review: restart, 7 - 23 Dec 2026', sections: [
+      { heading: 'What went well', items: [
+        'A clean restart: 9 runs and 67 km in 17 days, all easy by feel until the strides on 17 Dec. Weekly km went 11, 28, 28.',
+        'Long run back to 11.6 km (19 Dec), easy all the way. Easy-run efficiency rose from 0.86 to about 1.1-1.2 since 7 Dec (HR-based, so only comparable within this period).',
+        'First reps (23 Dec): 5 x 1 km at 4:07, 4:07, 4:11, 4:20, 4:13 (avg 4:12/km), almost the same as 29 Oct before the break, with cadence 184-186.',
+        'Resting HR steady at 37-40 and sleep mostly over 8 hours.'] },
+      { heading: 'What to watch', items: [
+        'The reps were planned at 10K effort but ran at 5K goal pace, with standing recoveries. Next time hold 4:25-4:30 and jog the recoveries.',
+        'HR from 7 Dec is not comparable with earlier runs, so sessions go by effort and pace. HR zones stay paused until they can be recalibrated.',
+        'Endurance is the gap, not speed: the long run (11.6 km) is shorter than at this point in 2025 (16.5 km). Build 2 takes it to 22 km by mid-February.',
+        'Stop any session if your heartbeat feels irregular, and say so.'] },
+      { heading: 'Estimates (if raced now), updated 23 Dec', items: [
+        'Half marathon (9 May 2027): 1:53:20-1:55:20 vs goal 1:45:00. Projected 1:49:50 on race day.',
+        '10K (15 Aug 2027): 47:15-48:15 vs goal 45:00. 5K (26 Sep 2027): 22:05-22:20 vs goal 21:00.',
+        'VDOT 44.8 from the 23 Dec reps (46.8 before the break). The projection is cautious; lost fitness usually returns faster than it was built.'] },
+      { heading: 'Next weeks', items: [
+        'The 26 Dec week is now a build week (33 km): long run 13 km, easy 7 km on Monday, split threshold 2 x 10 min on Wednesday 30 Dec (on the watch).',
+        'HM build 2 from 2 Jan as planned: 36, 40, 42, recovery 32, 44, 46, 48, recovery 33 km, with long runs 14 to 22 km and paces updated to current fitness.',
+        'Checkpoints: long run 16 km or more by the end of January; 18-22 km routine and reps back near 4:03 by the end of February.',
+        'Resting HR rule stays: 3 bpm or more above 40 for two mornings, or heavy legs on Monday, means that day goes easy.'] }
+    ] },
     { id: 'v2', date: '2026-10-29', title: 'Review: 15 - 29 Oct 2026 (Foundation weeks 1 and 2)', sections: [
       { heading: 'What went well', items: [
         'Time on feet: the 22 Oct trail run was 20.5 km in 2:59 with 543 m of climbing, at average HR 133, and it felt good with more to give. It is the longest run since the 16 Aug half marathon and the big durability box for the half marathon is ticked.',
