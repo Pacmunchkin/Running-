@@ -570,6 +570,183 @@ function renderNT() {
   }).join('') || '<p class="muted">Nothing matches.</p>';
   $('nt-search').oninput = renderNT; $('nt-filter').onchange = renderNT;
 }
+// ---------- Wrapped graphics (bullet-journal style spreads) ----------
+const gHash = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const gPal = ['#ff7a33', '#5cc98a', '#5b8def', '#e05d7b', '#f2c14e', '#9b7bd8', '#3fb8c4', '#d9824b', '#8bbf5a', '#c77dba'];
+const gWrap = (s, n) => { const out = []; let line = ''; String(s).split(/\s+/).forEach(w => { if ((line + ' ' + w).trim().length > n && line) { out.push(line); line = w; } else line = (line + ' ' + w).trim(); }); if (line) out.push(line); return out; };
+const gPanel = (id, title, svg, cap, wide) => `<div class="gfx${wide ? ' gfx-wide' : ''}" data-g="${id}"><h3>${esc(title)}</h3><div class="gfx-svg">${svg}</div>${cap ? `<p class="muted">${cap}</p>` : ''}</div>`;
+const gSvg = (w, h, body, label) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}">${body}</svg>`;
+const gT = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 11}" fill="${o.fill || 'currentColor'}" text-anchor="${o.a || 'middle'}"${o.w ? ` font-weight="${o.w}"` : ''}${o.op ? ` opacity="${o.op}"` : ''}>${esc(s)}</text>`;
+
+function wrappedGfx(y, R) {
+  const t = today(), out = [], ys = String(y), pad2 = n => String(n).padStart(2, '0');
+  const kmByDay = {}; R.forEach(r => { kmByDay[r.date] = (kmByDay[r.date] || 0) + r.km; });
+
+  // 1. year in pixels
+  {
+    const cell = 15, gap = 2, L = 34, T = 18, cols = ['#2a313e', '#2e6b4f', '#3f9a6b', '#5cc98a', '#a7e8b8', '#ffd166'];
+    const lvl = k => !k ? 0 : k < 5 ? 1 : k < 10 ? 2 : k < 15 ? 3 : k < 21 ? 4 : 5;
+    let b = '';
+    for (let d = 1; d <= 31; d++) if (d === 1 || d % 5 === 0) b += gT(L + (d - 1) * (cell + gap) + cell / 2, T - 6, d, { fs: 9, fill: 'var(--muted)' });
+    for (let m = 0; m < 12; m++) {
+      const yy = T + m * (cell + gap); b += gT(L - 6, yy + cell - 3, parseD(`${ys}-${pad2(m + 1)}-01`).toLocaleDateString('en-GB', { month: 'short' }), { fs: 10, a: 'end', fill: 'var(--muted)' });
+      const dim = new Date(y, m + 1, 0).getDate();
+      for (let d = 1; d <= dim; d++) {
+        const ds = `${ys}-${pad2(m + 1)}-${pad2(d)}`, k = kmByDay[ds] || 0, fut = ds > t, x = L + (d - 1) * (cell + gap);
+        b += fut ? `<rect x="${x + .5}" y="${yy + .5}" width="${cell - 1}" height="${cell - 1}" rx="3" fill="none" stroke="#2a313e"/>`
+          : `<rect x="${x}" y="${yy}" width="${cell}" height="${cell}" rx="3" fill="${cols[lvl(k)]}"><title>${fmtDate(ds)}: ${k ? k.toFixed(1) + ' km' : 'no run'}</title></rect>`;
+      }
+    }
+    const lab = ['Rest', 'Under 5 km', '5-10', '10-15', '15-21', '21+'], ly = T + 12 * (cell + gap) + 10;
+    lab.forEach((s, i) => { const x = L + i * 82; b += `<rect x="${x}" y="${ly}" width="12" height="12" rx="3" fill="${cols[i]}"/>` + gT(x + 17, ly + 10, s, { fs: 10, a: 'start', fill: 'var(--muted)' }); });
+    const days = Object.keys(kmByDay).filter(d => d.startsWith(ys)).length;
+    out.push(gPanel('pixels', `Year in pixels ${y}`, gSvg(L + 31 * (cell + gap), ly + 18, b, 'Year in pixels: one square per day, coloured by distance run'),
+      `One square per day, coloured by how far you ran. ${days} running days. Gold is 21 km or more. Hover a square for the day.`, true));
+  }
+
+  // 2. habit tracker (this month)
+  {
+    const mo = t.slice(0, 7), dim = new Date(+mo.slice(0, 4), +mo.slice(5, 7), 0).getDate(), cell = 16, L = 78, T = 18;
+    const yogaG = ((db.yearGoals || []).find(x => x.year === +mo.slice(0, 4)) || { goals: [] }).goals.find(g => g.auto === 'yoga') || {};
+    const yogaD = new Set([...(yogaG.log || []).map(x => x[0]), ...rtAllLog().filter(r => /^yoga/.test(r.rid) && !r.stopped).map(r => r.date)]);
+    const rows = [['Ran', d => db.runs.some(r => r.date === d), '#5cc98a'], ['Yoga', d => yogaD.has(d), '#9b7bd8'],
+      ['Weighed', d => (db.weight || []).some(w => w.date === d), '#5b8def'], ['Peak flow', d => ((db.peakflow || {}).readings || []).some(p => p.date === d), '#f2c14e'],
+      ['Resting HR', d => ((db.garmin || {}).rhrDaily || []).some(x => x[0] === d), '#e05d7b']];
+    let b = '';
+    for (let d = 1; d <= dim; d++) b += gT(L + (d - 1) * cell + cell / 2, T - 6, d, { fs: 8, fill: 'var(--muted)' });
+    rows.forEach(([name, fn, col], i) => {
+      const yy = T + i * (cell + 4); let n = 0;
+      for (let d = 1; d <= dim; d++) {
+        const ds = `${mo}-${pad2(d)}`, cx = L + (d - 1) * cell + cell / 2, cy = yy + cell / 2;
+        if (ds > t) { b += `<circle cx="${cx}" cy="${cy}" r="5" fill="none" stroke="#2a313e"/>`; continue; }
+        const ok = fn(ds); if (ok) n++;
+        b += ok ? `<circle cx="${cx}" cy="${cy}" r="6" fill="${col}"><title>${name}: ${fmtDate(ds)}</title></circle>` : `<circle cx="${cx}" cy="${cy}" r="2" fill="#3a4252"/>`;
+      }
+      b += gT(L - 8, yy + cell - 4, name, { fs: 11, a: 'end' }) + gT(L + dim * cell + 8, yy + cell - 4, n, { fs: 11, a: 'start', w: 600, fill: col });
+    });
+    const mName = parseD(mo + '-01').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    out.push(gPanel('habits', `Habit tracker: ${mName}`, gSvg(L + dim * cell + 30, T + rows.length * (cell + 4), b, 'Habit tracker for this month'),
+      'A dot for each day something was done or logged. Totals on the right. Starts a fresh month on the 1st.', true));
+  }
+
+  // 3. the journey north
+  const totKm = R.reduce((a, r) => a + r.km, 0);
+  {
+    const W0 = db.wrapped || {}, stops = W0.route || [], maxK = stops.length ? stops[stops.length - 1][1] : totKm, Wd = 700, L = 20, Rr = 30, yL = 70;
+    const X = k => L + Math.min(k, maxK) / maxK * (Wd - L - Rr);
+    let b = `<line x1="${X(0)}" y1="${yL}" x2="${X(maxK)}" y2="${yL}" stroke="#2a313e" stroke-width="6" stroke-linecap="round"/>` +
+      `<line x1="${X(0)}" y1="${yL}" x2="${X(totKm)}" y2="${yL}" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>`;
+    stops.forEach(([n, k], i) => { const x = X(k), up = i % 2 === 0, done = totKm >= k;
+      b += `<circle cx="${x}" cy="${yL}" r="5" fill="${done ? 'var(--accent)' : 'var(--card)'}" stroke="${done ? 'var(--accent)' : '#4a5366'}" stroke-width="2"/>` +
+        gT(x, up ? yL - 16 : yL + 24, n, { fs: 10, fill: done ? 'var(--text)' : 'var(--muted)' }) + gT(x, up ? yL - 4 - 24 : yL + 36, k + ' km', { fs: 8, fill: 'var(--muted)' }); });
+    const xr = X(totKm);
+    b += `<circle cx="${xr}" cy="${yL}" r="9" fill="var(--accent)"/><text x="${xr}" y="${yL + 4}" font-size="10" text-anchor="middle" fill="#fff">🏃</text>`;
+    const next = stops.find(s => s[1] > totKm);
+    out.push(gPanel('journey', 'How far is 836 km?'.replace('836', Math.round(totKm)), gSvg(Wd, 115, b, 'Distance run this year drawn as a journey north from Bath'),
+      `Your ${Math.round(totKm)} km as the crow flies from Bath${next ? `: ${Math.round(next[1] - totKm)} km short of ${esc(next[0])}` : ''}. ${esc(W0.routeNote || '')}`, true));
+  }
+
+  // 4. mountains climbed
+  {
+    const asc = R.reduce((a, r) => a + (r.asc || 0), 0), ev = 8849, n = asc / ev, Wd = 330, H = 170, base = 150, pw = 130;
+    let b = '';
+    for (let i = 0; i < Math.max(1, Math.ceil(n)); i++) {
+      const x0 = 15 + i * (pw + 20), f = Math.min(1, n - i), id = `mc${i}`, tip = `${x0 + pw / 2},${base - 120}`;
+      b += `<clipPath id="${id}"><rect x="${x0}" y="${base - 120 * f}" width="${pw}" height="${120 * f}"/></clipPath>` +
+        `<polygon points="${x0},${base} ${tip} ${x0 + pw},${base}" fill="#2a313e"/>` +
+        `<polygon points="${x0},${base} ${tip} ${x0 + pw},${base}" fill="#5b8def" clip-path="url(#${id})"/>` +
+        `<polygon points="${x0 + pw / 2 - 18},${base - 120 + 26} ${tip} ${x0 + pw / 2 + 18},${base - 120 + 26} ${x0 + pw / 2 + 8},${base - 120 + 32} ${x0 + pw / 2},${base - 120 + 24} ${x0 + pw / 2 - 8},${base - 120 + 32}" fill="#fff" opacity=".85"/>` +
+        gT(x0 + pw / 2, base + 14, f >= 1 ? 'Everest' : Math.round(f * 100) + '% of Everest', { fs: 10, fill: 'var(--muted)' });
+    }
+    b = `<line x1="0" y1="${base}" x2="${Wd}" y2="${base}" stroke="#4a5366"/>` + b;
+    out.push(gPanel('climb', 'Mountains climbed', gSvg(Wd, H, b, 'Metres climbed this year compared with Everest'),
+      `${Math.round(asc).toLocaleString('en-GB')} m of climbing: ${n.toFixed(2)} Everests, or ${(asc / 1345).toFixed(1)} Ben Nevises.`));
+  }
+
+  // 5. goal rings and countdowns
+  {
+    const rows = (typeof yearGoalRows === 'function' ? yearGoalRows(y) : []).filter(x => x.g.target && x.v != null);
+    const races = (db.goals || []).filter(g => g.date >= t).sort((a, b) => a.date < b.date ? -1 : 1);
+    const r0 = 34, C = 2 * Math.PI * r0, step = 108; let b = '', i = 0;
+    rows.forEach(x => { const cx = 50 + i * step, cy = 50, p = Math.min(1, x.v / x.g.target), col = gPal[i % gPal.length];
+      b += `<circle cx="${cx}" cy="${cy}" r="${r0}" fill="none" stroke="#2a313e" stroke-width="9"/><circle cx="${cx}" cy="${cy}" r="${r0}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C * p} ${C}" transform="rotate(-90 ${cx} ${cy})"/>` +
+        gT(cx, cy + 2, Math.round(p * 100) + '%', { fs: 15, w: 700 }) + gT(cx, cy + 16, `${x.v.toLocaleString('en-GB')} / ${x.g.target.toLocaleString('en-GB')}`, { fs: 8, fill: 'var(--muted)' }) +
+        gWrap(x.g.label, 16).map((l, j) => gT(cx, cy + r0 + 20 + j * 12, l, { fs: 10 })).join(''); i++; });
+    races.forEach(g => { const cx = 50 + i * step, cy = 50, days = Math.round((parseD(g.date) - parseD(t)) / 864e5);
+      b += `<circle cx="${cx}" cy="${cy}" r="${r0}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4"/>` + gT(cx, cy + 4, days, { fs: 20, w: 700 }) + gT(cx, cy + 18, 'days', { fs: 9, fill: 'var(--muted)' }) +
+        gT(cx, cy + r0 + 20, `${g.event === 'Half marathon' ? 'HM' : g.event} ${g.target}`, { fs: 10 }) + gT(cx, cy + r0 + 32, fmtDate(g.date).replace(/^\w+, /, ''), { fs: 9, fill: 'var(--muted)' }); i++; });
+    if (i) out.push(gPanel('rings', `${y} goals and race countdown`, gSvg(i * step, 140, b, 'Progress rings for this year\'s goals and countdowns to race day'),
+      'Rings show progress on this year\'s goals. Dashed circles count down to the 2027 races.', true));
+  }
+
+  // 6. National Trust passport
+  {
+    const vs = ((db.nt || {}).visited || []).map(v => Array.isArray(v) ? v : [v, '']).filter(v => (v[1] || '').startsWith(ys)).sort((a, b) => a[1] < b[1] ? -1 : 1);
+    if (vs.length) {
+      const per = 4, sw = 120, sh = 118; let b = '';
+      vs.forEach(([n, d], i) => { const cx = 60 + (i % per) * sw, cy = 58 + Math.floor(i / per) * sh, col = gPal[gHash(n) % gPal.length], rot = (gHash(n) % 21) - 10, lines = gWrap(n.replace(/,.*$/, ''), 13).slice(0, 3);
+        b += `<g transform="rotate(${rot} ${cx} ${cy})" opacity=".92"><circle cx="${cx}" cy="${cy}" r="50" fill="none" stroke="${col}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="43" fill="none" stroke="${col}" stroke-width="1" stroke-dasharray="3 3"/>` +
+          gT(cx, cy - 26, '★ NATIONAL TRUST ★', { fs: 6, fill: col }) + lines.map((l, j) => gT(cx, cy - (lines.length - 1) * 6 + j * 12 + 2, l, { fs: 10, w: 700, fill: col })).join('') +
+          gT(cx, cy + 32, d ? fmtDate(d).replace(/^\w+, /, '') : '', { fs: 8, fill: col }) + `<title>${esc(n)}${d ? ', ' + fmtDate(d) : ''}</title></g>`; });
+      out.push(gPanel('passport', `National Trust passport ${y}`, gSvg(Math.min(vs.length, per) * sw, Math.ceil(vs.length / per) * sh, b, 'National Trust places visited this year as passport stamps'),
+        `${vs.length} places stamped this year, in date order.`));
+    }
+  }
+
+  // 7. record wall
+  {
+    const al = ((db.media || {}).items || []).filter(i => i.type === 'Music' && ((i.released || '').startsWith(ys) || (i.note || '').includes(ys))).sort((a, b) => (a.released || '9') < (b.released || '9') ? -1 : 1);
+    if (al.length) {
+      const per = 7, cw = 100, ch = 128; let b = '';
+      al.forEach((a, i) => { const cx = 50 + (i % per) * cw, cy = 48 + Math.floor(i / per) * ch, col = gPal[gHash(a.title + a.creator) % gPal.length];
+        b += `<g><title>${esc(a.title)}, ${esc(a.creator)}${a.released ? ', ' + fmtDate(a.released) : ''}</title><circle cx="${cx}" cy="${cy}" r="42" fill="#0b0d11"/>` +
+          [36, 30, 24].map(r => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#22262e" stroke-width="1"/>`).join('') +
+          `<path d="M${cx - 30} ${cy - 22} A 38 38 0 0 1 ${cx + 10} ${cy - 37}" stroke="#fff" stroke-opacity=".12" stroke-width="3" fill="none"/>` +
+          `<circle cx="${cx}" cy="${cy}" r="15" fill="${col}"/><circle cx="${cx}" cy="${cy}" r="2" fill="#0b0d11"/>` +
+          gWrap(a.title, 15).slice(0, 2).map((l, j) => gT(cx, cy + 56 + j * 11, l, { fs: 9, w: 600 })).join('') + gT(cx, cy + 79, a.creator.replace(/ \(.*\)/, '').slice(0, 18), { fs: 8, fill: 'var(--muted)' }) + '</g>'; });
+      out.push(gPanel('records', `Record wall ${y}`, gSvg(Math.min(al.length, per) * cw, Math.ceil(al.length / per) * ch, b, 'Albums saved this year as vinyl records'),
+        `${al.length} albums from ${y}, in release order. Hover a record for details.`, true));
+    }
+  }
+
+  // 8. TV tracker
+  {
+    const tv = ((db.media || {}).items || []).filter(i => i.type === 'TV' && i.status === 'Finished' && ((i.finished || '').startsWith(ys) || (i.highlight || '').includes(ys)))
+      .sort((a, b) => (b.rating || 0) - (a.rating || 0));
+    if (tv.length) {
+      const per = 5, cw = 132, ch = 112, col = r => !r ? '#3a4252' : r >= 4.5 ? '#ffd166' : r >= 4 ? '#5cc98a' : r >= 3.5 ? '#3fb8c4' : r >= 3 ? '#5b8def' : '#e05d7b'; let b = '';
+      tv.forEach((s, i) => { const x = 8 + (i % per) * cw, y0 = 14 + Math.floor(i / per) * ch, c = col(s.rating), lines = gWrap(s.title, 14).slice(0, 2);
+        b += `<g><title>${esc(s.title)}${s.series ? ', ' + esc(s.series) : ''}${s.rating ? ': ' + s.rating : ''}</title>` +
+          `<line x1="${x + 46}" y1="${y0}" x2="${x + 58}" y2="${y0 + 10}" stroke="#4a5366" stroke-width="2"/><line x1="${x + 70}" y1="${y0}" x2="${x + 58}" y2="${y0 + 10}" stroke="#4a5366" stroke-width="2"/>` +
+          `<rect x="${x}" y="${y0 + 10}" width="116" height="66" rx="8" fill="#0f1218" stroke="${c}" stroke-width="3"/>` +
+          lines.map((l, j) => gT(x + 58, y0 + 38 + j * 13 - (lines.length - 1) * 6, l, { fs: 10, w: 700, fill: c })).join('') +
+          gT(x + 58, y0 + 66, (s.series || '').replace(/^Season /, 'S').replace(/^Series /, 'S').slice(0, 20), { fs: 8, fill: 'var(--muted)' }) +
+          `<rect x="${x + 50}" y="${y0 + 76}" width="16" height="5" fill="#4a5366"/>` +
+          gT(x + 58, y0 + 94, s.rating ? '★'.repeat(Math.floor(s.rating)) + (s.rating % 1 >= .5 ? '½' : '') + ' ' + s.rating : 'not rated', { fs: 9, fill: c }) + '</g>'; });
+      out.push(gPanel('tv', `TV tracker ${y}`, gSvg(Math.min(tv.length, per) * cw + 8, Math.ceil(tv.length / per) * ch + 8, b, 'TV seasons finished this year, coloured by rating'),
+        'Every season finished this year, best first. Gold 4.5+, green 4+, teal 3.5+, blue 3+, red below.', true));
+    }
+  }
+
+  // 9. shoe life gauge
+  {
+    const sh = (db.shoes || []).filter(s => s.km).map(s => {
+      const m = /(?:limit|of) ([\d,]+)/.exec(s.notes || ''), life = m ? +m[1].replace(/,/g, '') : 800;
+      const km = s.status === 'In use' ? s.km + db.runs.filter(r => r.shoe === s.name && (!s.asOf || r.date > s.asOf)).reduce((a, r) => a + r.km, 0) : s.km;
+      return { ...s, km, life }; });
+    if (sh.length) {
+      const Wd = 420, L = 160, bw = Wd - L - 60; let b = '';
+      sh.forEach((s, i) => { const yy = 10 + i * 34, p = s.km / s.life, c = p >= 1 ? '#e05d7b' : p >= .8 ? '#f2c14e' : '#5cc98a';
+        b += gT(L - 10, yy + 13, s.name, { fs: 11, a: 'end' }) + gT(L - 10, yy + 25, s.status, { fs: 9, a: 'end', fill: 'var(--muted)' }) +
+          `<rect x="${L}" y="${yy + 4}" width="${bw}" height="14" rx="7" fill="#2a313e"/><rect x="${L}" y="${yy + 4}" width="${Math.min(1, p) * bw}" height="14" rx="7" fill="${c}"/>` +
+          gT(L + bw + 8, yy + 15, `${Math.round(s.km)} / ${s.life.toLocaleString('en-GB')}`, { fs: 9, a: 'start', fill: 'var(--muted)' }); });
+      out.push(gPanel('shoes', 'Shoe life', gSvg(Wd + 50, 10 + sh.length * 34, b, 'Kilometres on each pair of shoes against their expected life'),
+        'Kilometres on each pair against the Garmin limit. Amber from 80%, red when it is time to retire them.'));
+    }
+  }
+  return `<h3 class="gfx-head">${y} in pictures</h3><div class="gfx-grid">${out.join('')}</div>`;
+}
+
 function shelfSvg(items, colours) {
   const H = 230, base = H - 18, gap = 3, pal = ['#6b5b95', '#88b04b', '#955251', '#009b77', '#dd4124', '#45b8ac'];
   let x = 10; const parts = [];
@@ -608,7 +785,7 @@ function renderWrapped() {
   el.innerHTML = `<h2>${y} Wrapped</h2><p class="muted">${esc(W.intro)}</p>` +
     `<div class="stats small">${tiles.map(([l, v]) => `<div class="stat"><b>${esc(String(v))}</b><span>${esc(l)}</span></div>`).join('')}</div>` +
     `<div class="wrap-grid">${W.sections.map(s => `<div class="wrap-sec"><h3>${esc(s.title)}</h3><ul>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>` +
-    (shelfItems.length ? `<h3>Bookshelf ${y}</h3><div class="shelf-wrap">${shelfSvg(shelfItems, W.spines || {})}</div><p class="muted">Books and plays finished in ${y}, in the order you finished them. Spine width follows the page count; stars are your rating. Hover a spine for details.</p>` : '');
+    (shelfItems.length ? `<h3>Bookshelf ${y}</h3><div class="shelf-wrap">${shelfSvg(shelfItems, W.spines || {})}</div><p class="muted">Books and plays finished in ${y}, in the order you finished them. Spine width follows the page count; stars are your rating. Hover a spine for details.</p>` : '') + wrappedGfx(y, R);
 }
 
 function renderHome() {
