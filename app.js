@@ -570,6 +570,28 @@ function renderNT() {
   }).join('') || '<p class="muted">Nothing matches.</p>';
   $('nt-search').oninput = renderNT; $('nt-filter').onchange = renderNT;
 }
+function shelfSvg(items, colours) {
+  const H = 230, base = H - 18, gap = 3, pal = ['#6b5b95', '#88b04b', '#955251', '#009b77', '#dd4124', '#45b8ac'];
+  let x = 10; const parts = [];
+  items.forEach((it, n) => {
+    const c = colours[it.title] || {}, bg = c.bg || pal[n % pal.length], fg = c.fg || '#fff', title = c.short || it.title;
+    const pages = it.pages || 200, w = Math.max(30, Math.min(78, 18 + pages * 0.11)), h = (it.type === 'Play' ? 150 : 175) + (n * 37 % 30);
+    const top = base - h, cx = x + w / 2, room = h - 60, fs = Math.max(9, Math.min(15, w * 0.42, room / (title.length * 0.5))), maxCh = Math.floor(room / (fs * 0.5));
+    const t = title.length > maxCh ? title.slice(0, maxCh - 1) + '…' : title, au = (it.creator || '').replace(/\s*\(.*\)/, '').split(' ').slice(-1)[0], afs = Math.min(9, (w - 4) / (au.length * 0.58));
+    const stars = it.rating ? '★'.repeat(Math.floor(it.rating)) + (it.rating % 1 >= 0.5 ? '½' : '') : '';
+    parts.push(`<g><title>${esc(it.title)}${it.creator ? ', ' + esc(it.creator) : ''}. ${it.pages ? it.pages + ' pages. ' : ''}${it.rating ? 'Rated ' + it.rating + '. ' : ''}Finished ${fmtDate(it.finished)}</title>` +
+      `<rect x="${x}" y="${top}" width="${w}" height="${h}" rx="3" fill="${bg}"/>` +
+      `<rect x="${x}" y="${top + 10}" width="${w}" height="2" fill="${fg}" opacity=".35"/><rect x="${x}" y="${base - 34}" width="${w}" height="2" fill="${fg}" opacity=".35"/>` +
+      `<text x="${cx}" y="${top + 18 + (h - 56) / 2}" fill="${fg}" font-size="${fs}" font-weight="600" text-anchor="middle" dominant-baseline="central" transform="rotate(90 ${cx} ${top + 18 + (h - 56) / 2})" style="font-family:Georgia,serif">${esc(t)}</text>` +
+      `<text x="${cx}" y="${base - 22}" fill="${fg}" font-size="${afs.toFixed(1)}" text-anchor="middle" opacity=".85">${esc(au)}</text>` +
+      `<text x="${cx}" y="${base - 8}" fill="${fg}" font-size="${Math.min(8, (w - 4) / (stars.length * 0.95)).toFixed(1)}" text-anchor="middle">${stars}</text></g>`);
+    x += w + gap;
+  });
+  const W = x + 10;
+  return `<svg class="shelf" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Spines of the books and plays read">` +
+    parts.join('') + `<rect x="0" y="${base}" width="${W}" height="10" rx="2" fill="#7a5a3a"/><rect x="0" y="${base + 10}" width="${W}" height="4" fill="#4f3a25"/></svg>`;
+}
+
 function renderWrapped() {
   const W = db.wrapped, el = $('home-wrapped'); if (!W || !el) return;
   const y = W.year, H = db.history || {}, cut = H.exportEnd || '';
@@ -579,12 +601,14 @@ function renderWrapped() {
   const M = {}; R.forEach(r => { const m = r.date.slice(0, 7); M[m] = (M[m] || 0) + r.km; });
   const bm = Object.entries(M).sort((a, b) => b[1] - a[1])[0];
   const mName = m => parseD(m + '-01').toLocaleDateString('en-GB', { month: 'long' });
+  const shelfItems = ((db.media || {}).items || []).filter(i => (i.type === 'Book' || i.type === 'Play') && i.status === 'Finished' && (i.finished || '').startsWith(String(y))).sort((p, q) => p.finished < q.finished ? -1 : 1);
   const tiles = [['Runs', R.length], ['Kilometres', Math.round(km).toLocaleString('en-GB')], ['Hours on your feet', Math.round(hrs)],
     ['Metres climbed', Math.round(asc).toLocaleString('en-GB')], ['Longest run', R.length ? Math.max(...R.map(r => r.km)).toFixed(1) + ' km' : '-'],
     ['Biggest month', bm ? `${mName(bm[0])}, ${Math.round(bm[1])} km` : '-']];
   el.innerHTML = `<h2>${y} Wrapped</h2><p class="muted">${esc(W.intro)}</p>` +
     `<div class="stats small">${tiles.map(([l, v]) => `<div class="stat"><b>${esc(String(v))}</b><span>${esc(l)}</span></div>`).join('')}</div>` +
-    `<div class="wrap-grid">${W.sections.map(s => `<div class="wrap-sec"><h3>${esc(s.title)}</h3><ul>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+    `<div class="wrap-grid">${W.sections.map(s => `<div class="wrap-sec"><h3>${esc(s.title)}</h3><ul>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>` +
+    (shelfItems.length ? `<h3>Bookshelf ${y}</h3><div class="shelf-wrap">${shelfSvg(shelfItems, W.spines || {})}</div><p class="muted">Books and plays finished in ${y}, in the order you finished them. Spine width follows the page count; stars are your rating. Hover a spine for details.</p>` : '');
 }
 
 function renderHome() {
