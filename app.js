@@ -849,6 +849,8 @@ function renderHome() {
     const now = MD.items.filter(i => i.status === 'Now'), done = MD.items.filter(i => i.status === 'Finished'), rt = done.filter(i => i.rating);
     cards.push(card('media', 'Media', kv([['Now', now.length ? now.map(i => esc(i.title)).join(', ') : (MD.items.length ? 'Nothing' : 'Nothing logged yet')], ['Finished', MD.items.length ? `${done.length}${rt.length ? `, average ${(rt.reduce((a, i) => a + i.rating, 0) / rt.length).toFixed(1)} / 5` : ''}` : '']])));
   }
+  const OF = ((db.outfits || {}).looks || []).slice().sort((p, q) => p.date < q.date ? 1 : -1);
+  if (OF.length) cards.push(card('outfits', 'Outfits', kv([['Looks', OF.length], ['Latest', `${esc(OF[0].name)} <span class="muted">${fd(OF[0].date)}</span>`]])));
   const ygY = +t.slice(0, 4), ygR = yearGoalRows(ygY);
   if (ygR.length) cards.push(card('journal', `${ygY} goals`, kv(ygR.map(x => [x.g.label, goalLine(x, ygY).text]))));
   $('home-grid').innerHTML = cards.join('');
@@ -864,6 +866,45 @@ function renderCurriculum() {
   $('cur-units').innerHTML = C.units.map(u => `<h3>${esc(u.name)}</h3><ol class="cur">` + u.plays.map(p => { const m = find(p[0]), st = m ? m.status : '';
     const tag = st === 'Finished' ? `<span class="st st-OK">Read${m.rating ? ' ' + m.rating + '/5' : ''}</span>` : st === 'Now' ? '<span class="st st-Watch">Reading</span>' : '';
     return `<li class="${st === 'Finished' ? 'curdone' : ''}"><b>${esc(p[0])}</b> <span class="muted">${esc(p[1])}, ${p[2]}</span> ${tag}<br><span class="small muted">${esc(p[3])}</span></li>`; }).join('') + '</ol>').join('');
+}
+// ---------- outfits: lookbook drawn as graphics (no photos) ----------
+function outfitFigure(look) {
+  const P = {}; (look.pieces || []).forEach(p => { P[p.part] = p.hex; });
+  const sk = '#cdb8a2', top = P.top || '#888', out = P.outer, bot = P.bottom || '#556', sh = P.shoes || '#222';
+  const shade = (hex, f) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * f))).toString(16).padStart(2, '0')).join('');
+  let s = `<ellipse cx="100" cy="38" rx="21" ry="26" fill="${sk}"/><rect x="92" y="60" width="16" height="16" fill="${shade(sk, .9)}"/>`;
+  // legs
+  s += `<polygon points="66,212 100,212 98,238 93,414 70,414 64,262" fill="${bot}"/><polygon points="100,212 134,212 136,262 130,414 107,414 102,238" fill="${shade(bot, .88)}"/>` +
+    `<line x1="100" y1="214" x2="100" y2="236" stroke="${shade(bot, .7)}" stroke-width="1.5"/><path d="M72 300 q8 6 18 0 M110 330 q8 6 18 0" stroke="${shade(bot, .78)}" fill="none" stroke-width="1.2"/>`;
+  // shoes
+  s += `<path d="M66 410 h28 v10 q0 8 -8 8 h-28 q-6 0 -4 -6 z" fill="${sh}"/><path d="M106 410 h28 l8 12 q2 6 -4 6 h-28 q-4 0 -4 -6 z" fill="${sh}"/>`;
+  // torso (top)
+  s += `<path d="M62 86 Q100 74 138 86 L134 216 L66 216 Z" fill="${top}"/><path d="M90 76 Q100 86 110 76" stroke="${shade(top, .7)}" fill="none" stroke-width="2"/>`;
+  if (out) {
+    const o2 = shade(out, .8), o3 = shade(out, .65);
+    s += `<path d="M62 86 L40 100 L30 226 L48 230 L58 128 Z" fill="${out}"/><path d="M138 86 L160 100 L170 226 L152 230 L142 128 Z" fill="${o2}"/>` +
+      `<ellipse cx="38" cy="236" rx="7" ry="10" fill="${sk}"/><ellipse cx="162" cy="236" rx="7" ry="10" fill="${sk}"/>` +
+      `<path d="M62 84 L90 76 L88 232 L58 234 L56 120 Z" fill="${out}"/><path d="M138 84 L110 76 L112 232 L142 234 L144 120 Z" fill="${o2}"/>` +
+      `<path d="M90 76 L80 104 L72 86 Z" fill="${o3}"/><path d="M110 76 L120 104 L128 86 Z" fill="${shade(out, .55)}"/>` +
+      [112, 138, 164, 190, 214].map(y => `<circle cx="86" cy="${y}" r="2.4" fill="#d8d2c4"/>`).join('') +
+      `<rect x="60" y="180" width="20" height="24" rx="2" fill="none" stroke="${o3}" stroke-width="1.5"/><rect x="117" y="180" width="22" height="24" rx="2" fill="none" stroke="${shade(out, .55)}" stroke-width="1.5"/>` +
+      `<rect x="118" y="118" width="16" height="16" rx="2" fill="none" stroke="${shade(out, .55)}" stroke-width="1.2"/>`;
+  } else {
+    s += `<path d="M62 86 L44 100 L38 150 L52 152 L60 118 Z" fill="${top}"/><path d="M138 86 L156 100 L162 150 L148 152 L140 118 Z" fill="${shade(top, .88)}"/>` +
+      `<path d="M40 150 L34 226 L48 228 L52 152 Z" fill="${sk}"/><path d="M160 150 L166 226 L152 228 L148 152 Z" fill="${sk}"/>`;
+  }
+  return `<svg viewBox="0 0 200 440" width="200" height="440" role="img" aria-label="Drawing of the outfit: ${esc((look.pieces || []).map(p => p.name).join(', '))}">${s}</svg>`;
+}
+function renderOutfits() {
+  const O = db.outfits; if (!O || !$('of-looks')) return;
+  $('of-intro').textContent = O.intro || '';
+  const looks = (O.looks || []).slice().sort((a, b) => a.date < b.date ? 1 : -1);
+  const sw = (hex, label) => `<span class="sw" style="background:${esc(hex)}" title="${esc(label || hex)}"></span>`;
+  $('of-looks').innerHTML = looks.length ? looks.map(l => `<article class="look"><div class="look-fig">${outfitFigure(l)}<div class="look-strip">${(l.pieces || []).map(p => `<span style="background:${esc(p.hex)}"></span>`).join('')}</div></div>` +
+    `<div class="look-txt"><h3>${esc(l.name)}</h3><p class="muted">${fmtDate(l.date)}${l.occasion ? ', ' + esc(l.occasion) : ''}${l.season ? ' · ' + esc(l.season) : ''}</p>` +
+    `<ul class="pieces">${(l.pieces || []).map(p => `<li>${sw(p.hex, p.name)}<div><b>${esc(p.name)}</b>${p.detail ? `<br><span class="small muted">${esc(p.detail)}</span>` : ''}</div></li>`).join('')}</ul>` +
+    (l.palette ? `<div class="pal"><span class="small muted">Palette: ${esc(l.palette.name)}${l.palette.source ? ' (' + esc(l.palette.source) + ')' : ''}</span><div class="pal-row">${l.palette.colours.map(([n, h]) => `<div><span style="background:${esc(h)}"></span><small>${esc(n)}</small></div>`).join('')}</div></div>` : '') +
+    (l.notes ? `<p>${esc(l.notes)}</p>` : '') + '</div></article>').join('') : '<p class="muted">No looks yet.</p>';
 }
 function renderMedia() {
   const M = db.media; if (!M) return;
@@ -1496,7 +1537,7 @@ document.addEventListener('click', e => {
 
 function render() {
   document.querySelectorAll('.u').forEach(e => e.textContent = units);
-  renderStats(); renderNext(); renderChart(); renderTable(); renderProfile(); renderReview(); renderTrends(); renderHistory(); renderAnnual(); renderPlan(); renderMeals(); renderNutrition(); renderFoodLog(); renderShop(); renderFuelRecipes(); renderSupplements(); renderGarden(); renderPacking(); renderNT(); renderMedia(); renderCurriculum(); renderRoutines(); renderJournal(); renderYearGoals();
+  renderStats(); renderNext(); renderChart(); renderTable(); renderProfile(); renderReview(); renderTrends(); renderHistory(); renderAnnual(); renderPlan(); renderMeals(); renderNutrition(); renderFoodLog(); renderShop(); renderFuelRecipes(); renderSupplements(); renderGarden(); renderPacking(); renderNT(); renderMedia(); renderOutfits(); renderCurriculum(); renderRoutines(); renderJournal(); renderYearGoals();
   renderHome();
   Object.keys(COLS).forEach(renderCol);
 }

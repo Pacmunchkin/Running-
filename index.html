@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#12151c">
 <!-- bump ?v= on every deploy so browsers never mix old and new files -->
-<link rel="stylesheet" href="style.css?v=252">
+<link rel="stylesheet" href="style.css?v=253">
 </head>
 <body>
 <div class="layout">
@@ -28,6 +28,7 @@
     <button data-tab="pack">Packing</button>
     <button data-tab="nt">National Trust</button>
     <button data-tab="media">Media</button>
+    <button data-tab="outfits">Outfits</button>
   </nav>
 </aside>
 <div class="content">
@@ -454,6 +455,14 @@
       <p class="muted">Visits are recorded here in the site, so they show on every device. Tell me which places you have visited (and a date if you know it) and I will update the list.</p>
     </section>
   </div>
+  <div data-panel="outfits" hidden>
+    <section class="card">
+      <h2>Lookbook</h2>
+      <p class="muted" id="of-intro"></p>
+      <div id="of-looks" class="lookbook"></div>
+      <p class="muted">Send a photo of an outfit (and a colour palette if it follows one) and I'll draw it in here. Faceless figure; your photos are not stored.</p>
+    </section>
+  </div>
   <div data-panel="media" hidden>
     <section class="card">
       <h2>Media</h2>
@@ -502,7 +511,7 @@
 
 </div>
 </div>
-<script src="data.js?v=252"></script>
-<script src="app.js?v=252"></script>
+<script src="data.js?v=253"></script>
+<script src="app.js?v=253"></script>
 </body>
 </html>
