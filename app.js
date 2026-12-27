@@ -872,6 +872,14 @@ function outfitFigure(look) {
   const P = {}; (look.pieces || []).forEach(p => { P[p.part] = p.hex; });
   const sk = '#cdb8a2', top = P.top || '#888', out = P.outer, bot = P.bottom || '#556', sh = P.shoes || '#222';
   const shade = (hex, f) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * f))).toString(16).padStart(2, '0')).join('');
+  const tp = (look.pieces || []).find(p => p.part === 'top') || {}, pid = 'pt' + (look.id || 'x');
+  let defs = '';
+  if (tp.pattern && tp.pattern.type === 'stripes') {
+    const C = tp.pattern.colours || [], h = 46;
+    defs = `<pattern id="${pid}" width="12" height="${h}" patternUnits="userSpaceOnUse"><rect width="12" height="${h}" fill="${top}"/>` +
+      C.map((c, i) => `<line x1="0" x2="12" y1="${6 + i * 5}" y2="${6 + i * 5}" stroke="${c}" stroke-width="${i % 2 ? 2.2 : 1.6}" stroke-dasharray="${i % 2 ? '2 1.5' : '3 1'}"/>`).join('') + '</pattern>';
+  }
+  const tf = defs ? `url(#${pid})` : top;
   let s = `<ellipse cx="100" cy="38" rx="21" ry="26" fill="${sk}"/><rect x="92" y="60" width="16" height="16" fill="${shade(sk, .9)}"/>`;
   // legs
   s += `<polygon points="66,212 100,212 98,238 93,414 70,414 64,262" fill="${bot}"/><polygon points="100,212 134,212 136,262 130,414 107,414 102,238" fill="${shade(bot, .88)}"/>` +
@@ -879,7 +887,7 @@ function outfitFigure(look) {
   // shoes
   s += `<path d="M66 410 h28 v10 q0 8 -8 8 h-28 q-6 0 -4 -6 z" fill="${sh}"/><path d="M106 410 h28 l8 12 q2 6 -4 6 h-28 q-4 0 -4 -6 z" fill="${sh}"/>`;
   // torso (top)
-  s += `<path d="M62 86 Q100 74 138 86 L134 216 L66 216 Z" fill="${top}"/><path d="M90 76 Q100 86 110 76" stroke="${shade(top, .7)}" fill="none" stroke-width="2"/>`;
+  s += `<path d="M62 86 Q100 74 138 86 L134 216 L66 216 Z" fill="${tf}"/>${tp.knit ? `<rect x="66" y="204" width="68" height="12" fill="${shade(top, .85)}"/>` : ''}<path d="M90 76 Q100 86 110 76" stroke="${shade(top, .7)}" fill="none" stroke-width="2"/>`;
   if (out) {
     const o2 = shade(out, .8), o3 = shade(out, .65);
     s += `<path d="M62 86 L40 100 L30 226 L48 230 L58 128 Z" fill="${out}"/><path d="M138 86 L160 100 L170 226 L152 230 L142 128 Z" fill="${o2}"/>` +
@@ -889,10 +897,16 @@ function outfitFigure(look) {
       [112, 138, 164, 190, 214].map(y => `<circle cx="86" cy="${y}" r="2.4" fill="#d8d2c4"/>`).join('') +
       `<rect x="60" y="180" width="20" height="24" rx="2" fill="none" stroke="${o3}" stroke-width="1.5"/><rect x="117" y="180" width="22" height="24" rx="2" fill="none" stroke="${shade(out, .55)}" stroke-width="1.5"/>` +
       `<rect x="118" y="118" width="16" height="16" rx="2" fill="none" stroke="${shade(out, .55)}" stroke-width="1.2"/>`;
+  } else if (tp.sleeves === 'long') {
+    s += `<path d="M62 86 L40 100 L32 222 L48 226 L58 128 Z" fill="${tf}"/><path d="M138 86 L160 100 L168 222 L152 226 L142 128 Z" fill="${tf}"/>` +
+      `<path d="M32 214 L48 218 L48 228 L31 224 Z" fill="${shade(top, .85)}"/><path d="M168 214 L152 218 L152 228 L169 224 Z" fill="${shade(top, .8)}"/>` +
+      `<ellipse cx="40" cy="236" rx="7" ry="10" fill="${sk}"/><ellipse cx="160" cy="236" rx="7" ry="10" fill="${sk}"/>` +
+      `<path d="M90 76 Q100 86 110 76" stroke="${shade(top, .8)}" fill="none" stroke-width="4"/><rect x="0" y="0" width="0" height="0" fill="${shade(top, .7)}"/>`;
   } else {
     s += `<path d="M62 86 L44 100 L38 150 L52 152 L60 118 Z" fill="${top}"/><path d="M138 86 L156 100 L162 150 L148 152 L140 118 Z" fill="${shade(top, .88)}"/>` +
       `<path d="M40 150 L34 226 L48 228 L52 152 Z" fill="${sk}"/><path d="M160 150 L166 226 L152 228 L148 152 Z" fill="${sk}"/>`;
   }
+  if (defs) s = `<defs>${defs}</defs>` + s;
   return `<svg viewBox="0 0 200 440" width="200" height="440" role="img" aria-label="Drawing of the outfit: ${esc((look.pieces || []).map(p => p.name).join(', '))}">${s}</svg>`;
 }
 function renderOutfits() {
