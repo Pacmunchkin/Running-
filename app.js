@@ -905,6 +905,9 @@ function renderOutfits() {
     `<ul class="pieces">${(l.pieces || []).map(p => `<li>${sw(p.hex, p.name)}<div><b>${esc(p.name)}</b>${p.detail ? `<br><span class="small muted">${esc(p.detail)}</span>` : ''}</div></li>`).join('')}</ul>` +
     (l.palette ? `<div class="pal"><span class="small muted">Palette: ${esc(l.palette.name)}${l.palette.source ? ' (' + esc(l.palette.source) + ')' : ''}</span><div class="pal-row">${l.palette.colours.map(([n, h]) => `<div><span style="background:${esc(h)}"></span><small>${esc(n)}</small></div>`).join('')}</div></div>` : '') +
     (l.notes ? `<p>${esc(l.notes)}</p>` : '') + '</div></article>').join('') : '<p class="muted">No looks yet.</p>';
+  const W = O.wardrobe || [];
+  $('of-wardrobe').innerHTML = W.length ? `<h3>Wardrobe (${W.length} pieces)</h3><p class="muted">${esc(O.wardrobeNote || '')}</p>` +
+    ['Outer', 'Top', 'Bottom', 'Shoes', 'Other'].map(t => { const ps = W.filter(w => (w.type || 'Other') === t); return ps.length ? `<h4>${t}</h4><div class="wd">${ps.map(w => `<div class="wd-i"><span class="sw" style="background:${esc(w.hex)}"></span><div><b>${esc(w.name)}</b><br><span class="small muted">${esc(w.season || '')}</span></div></div>`).join('')}</div>` : ''; }).join('') : '';
 }
 function renderMedia() {
   const M = db.media; if (!M) return;
