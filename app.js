@@ -906,6 +906,10 @@ function outfitFigure(look) {
     s += `<path d="M62 86 L44 100 L38 150 L52 152 L60 118 Z" fill="${top}"/><path d="M138 86 L156 100 L162 150 L148 152 L140 118 Z" fill="${shade(top, .88)}"/>` +
       `<path d="M40 150 L34 226 L48 228 L52 152 Z" fill="${sk}"/><path d="M160 150 L166 226 L152 228 L148 152 Z" fill="${sk}"/>`;
   }
+  if (tp.print === 'santa') { const pc = tp.printHex || '#9a9a9a', ln = shade(top, .6);
+    s += `<g opacity=".95"><path d="M78 124 Q100 92 124 112 Q132 104 136 116 Q126 112 122 122 Z" fill="${pc}"/><rect x="76" y="120" width="48" height="8" rx="4" fill="${shade(pc, 1.15)}"/>` +
+      `<ellipse cx="100" cy="166" rx="26" ry="34" fill="${pc}"/><ellipse cx="100" cy="140" rx="17" ry="11" fill="${shade(pc, .75)}"/>` +
+      `<path d="M86 146 q7 -6 14 0 q7 -6 14 0" stroke="${ln}" stroke-width="2.5" fill="none"/><circle cx="100" cy="144" r="3.5" fill="${shade(pc, 1.1)}"/></g>`; }
   if (defs) s = `<defs>${defs}</defs>` + s;
   return `<svg viewBox="0 0 200 440" width="200" height="440" role="img" aria-label="Drawing of the outfit: ${esc((look.pieces || []).map(p => p.name).join(', '))}">${s}</svg>`;
 }
