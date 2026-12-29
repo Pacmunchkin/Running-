@@ -906,6 +906,8 @@ function outfitFigure(look) {
     s += `<path d="M62 86 L44 100 L38 150 L52 152 L60 118 Z" fill="${top}"/><path d="M138 86 L156 100 L162 150 L148 152 L140 118 Z" fill="${shade(top, .88)}"/>` +
       `<path d="M40 150 L34 226 L48 228 L52 152 Z" fill="${sk}"/><path d="M160 150 L166 226 L152 228 L148 152 Z" fill="${sk}"/>`;
   }
+  if (tp.print === 'club') { const pc = tp.printHex || '#223';
+    s += `<g fill="${pc}" opacity=".9"><rect x="88" y="96" width="24" height="3" rx="1"/><path d="M90 112 l4 -6 l3 4 l8 -6 l1 2 l-8 6 l2 6 h-3 l-2 -5 l-3 5 h-3 z"/><path d="M110 104 l3 2 l-1 10 h-2 z"/><rect x="90" y="122" width="20" height="3" rx="1"/></g>`; }
   if (tp.print === 'santa') { const pc = tp.printHex || '#9a9a9a', ln = shade(top, .6);
     s += `<g opacity=".95"><path d="M78 124 Q100 92 124 112 Q132 104 136 116 Q126 112 122 122 Z" fill="${pc}"/><rect x="76" y="120" width="48" height="8" rx="4" fill="${shade(pc, 1.15)}"/>` +
       `<ellipse cx="100" cy="166" rx="26" ry="34" fill="${pc}"/><ellipse cx="100" cy="140" rx="17" ry="11" fill="${shade(pc, .75)}"/>` +
