@@ -179,7 +179,7 @@ const SEED = {
      "long": 14,
      "sat": "Long run 14 km: easy, then the last 15 min steady",
      "sun": "Pure recovery 5-6 km (very easy, full sentences)",
-     "mon": "Split threshold: 15 min total by feel, jog 1-3 min whenever breathing gets ragged",
+     "mon": "Split threshold: 3 x 5 min at threshold (about 4:45-5:00/km, a few words at a time), 1 min jog between. 2.5 km warm-up, 2.5 km cool-down",
      "wed": "5 x 1.2 km at 10K effort, 90 s jog",
      "opt": "Optional Thu: easy 5 km",
      "fuel": "Before: breakfast 2 h before. During: 2 gels (at about 45 and 90 min). After: carbs + protein.",
