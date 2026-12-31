@@ -44,6 +44,11 @@ On the 1st of each month (starting 1 Jan 2027, which covers December 2026) the u
 - Only include tracks released that month where the date can be confirmed. Label any you couldn't date, and cite the sources.
 - Spotify: `create_playlist`, then `add_playlist_items`. If adding fails with a permissions error, the user reconnects the connector and asks again.
 
+## Reading
+- Weirdos Book Club (user's plan, 31 Dec 2026): the user will read some books along with the podcast "Sara & Cariad's Weirdos Book Club" (Sara Pascoe and Cariad Lloyd; Spotify show spotify:show:6G8OSM9oIFU7pV1GnprNY1). Not every pick: the user chooses which.
+- First: I'm a Fan by Sheena Patel (episode 1, Aug 2023), started 1 Jan 2027. When it's finished, help choose the next book from the podcast's back catalogue, weighed against the user's taste (obsessive minds, folklore, dark literary mysteries, edgy or goofy comedy) and the "Want to" list.
+- Listen to each episode after finishing the book (spoilers).
+
 ## Garmin data (Running Workout connector)
 - Runs: `list_activities` and `get_activity_details`. Resting HR, sleep, stress, Body Battery and steps: `get_wellness_summary`. Use these when the user asks, rather than asking them to paste.
 - Weight and peak flow aren't in Garmin. The user sends those.
