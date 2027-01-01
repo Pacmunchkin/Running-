@@ -963,7 +963,8 @@ function yearGoalRows(y) {
     if (g.auto === 'runs') v = runsIn();
     else if (g.auto === 'pages') { const p = pagesIn(); v = p.n; extra = `${p.books} finished`; }
     else if (g.auto === 'yoga') v = yogaIn(g);
-    else if (g.unit === 'kg' && g.log && g.log.length) v = g.log.reduce((a, x) => a + x[1], 0);
+    else if (g.auto === 'nt') v = (((db.nt || {}).visited) || []).filter(x => String(Array.isArray(x) ? x[1] : '').startsWith(String(y))).length;
+    else if (g.log && (g.log.length || y >= +today().slice(0, 4))) v = g.unit === 'kg' ? g.log.reduce((a, x) => a + x[1], 0) : g.log.length;
     const exp = g.target ? g.target * frac : null;
     return { g, v, extra, exp, frac };
   });

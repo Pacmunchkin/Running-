@@ -49,6 +49,11 @@ On the 1st of each month (starting 1 Jan 2027, which covers December 2026) the u
 - First: I'm a Fan by Sheena Patel (episode 1, Aug 2023), started 1 Jan 2027. When it's finished, help choose the next book from the podcast's back catalogue, weighed against the user's taste (obsessive minds, folklore, dark literary mysteries, edgy or goofy comedy) and the "Want to" list.
 - Listen to each episode after finishing the book (spoilers).
 
+## 2027 year goals (set 1 Jan 2027)
+- Running: the three race times only (HM 1:45 on 9 May, 10K 45:00 on 15 Aug, 5K 21:00 on 26 Sep). No run-count target, because running drops off after September.
+- Read 4,000 pages. Yoga 40 times (after every long run). Log 50 kg of harvest (add each weight the user sends to the goal's log). Visit 10 National Trust places (counted from `nt.visited`). French: reach A2 by December, tracked as 150 sessions of about 15 minutes (log each session the user reports) with an A2 practice test in December.
+- Monthly review on the 1st of each month (scheduled task "Monthly goals review"): progress on each goal against the pace line, the month's running, and one suggestion per goal that's behind. Don't add new goals mid-year unless the user asks.
+
 ## Garmin data (Running Workout connector)
 - Runs: `list_activities` and `get_activity_details`. Resting HR, sleep, stress, Body Battery and steps: `get_wellness_summary`. Use these when the user asks, rather than asking them to paste.
 - Weight and peak flow aren't in Garmin. The user sends those.
