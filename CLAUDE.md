@@ -52,6 +52,7 @@ On the 1st of each month (starting 1 Jan 2027, which covers December 2026) the u
 ## 2027 year goals (set 1 Jan 2027)
 - Running: the three race times only (HM 1:45 on 9 May, 10K 45:00 on 15 Aug, 5K 21:00 on 26 Sep). No run-count target, because running drops off after September.
 - Read 4,000 pages. Yoga 40 times (after every long run). Log 50 kg of harvest (add each weight the user sends to the goal's log). Visit 10 National Trust places (counted from `nt.visited`). French: reach A2 by December, tracked as 150 sessions of about 15 minutes (log each session the user reports) with an A2 practice test in December.
+- Starting point (1 Jan 2027): fitness estimate from 23 Dec (VDOT 44.8) gives HM about 1:53-1:55, 10K 47:15-48:15, 5K 22:05-22:20, so each race needs about 8-10 minutes, 2-3 minutes and 1 minute respectively. Reading 0 pages (I'm a Fan started). Yoga 0, harvest 0, NT 0. French: lessons 1-15 done in 2026; the user's French tutor session keeps `PLAN.md` in its own repo (2 lessons a week, Sunday reviews, monthly retests, quarterly tests, checkpoints Mar/Jun/Sep/Dec). Count each lesson, review or test as a session.
 - Monthly review on the 1st of each month (scheduled task "Monthly goals review"): progress on each goal against the pace line, the month's running, and one suggestion per goal that's behind. Don't add new goals mid-year unless the user asks.
 
 ## Garmin data (Running Workout connector)
