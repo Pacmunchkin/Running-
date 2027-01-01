@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#12151c">
 <!-- bump ?v= on every deploy so browsers never mix old and new files -->
-<link rel="stylesheet" href="style.css?v=269">
+<link rel="stylesheet" href="style.css?v=270">
 </head>
 <body>
 <div class="layout">
@@ -474,6 +474,11 @@
       <div id="media-list"></div>
     </section>
     <section class="card">
+      <div class="row"><h2>Reading stats</h2><select id="rs-year" aria-label="Year"></select></div>
+      <p class="muted">Finished books and plays with a page count, by the month they were finished. Moods, pace and genres come from each book's tags, as on StoryGraph.</p>
+      <div id="rs-body"></div>
+    </section>
+    <section class="card">
       <h2 id="cur-title">Reading course</h2>
       <p id="cur-intro" class="muted"></p>
       <div id="cur-units"></div>
@@ -512,7 +517,7 @@
 
 </div>
 </div>
-<script src="data.js?v=269"></script>
-<script src="app.js?v=269"></script>
+<script src="data.js?v=270"></script>
+<script src="app.js?v=270"></script>
 </body>
 </html>

@@ -948,6 +948,57 @@ function renderMedia() {
   $('media-search').oninput = renderMedia; $('media-type').onchange = renderMedia; $('media-status').onchange = renderMedia;
   if (!$('media-type').options.length) { $('media-type').innerHTML = '<option value="">All types</option>' + M.types.map(t => `<option>${esc(t)}</option>`).join(''); $('media-status').innerHTML = '<option value="">All</option>' + M.statuses.map(t => `<option>${esc(t)}</option>`).join(''); $('media-type').value = ft; $('media-status').value = fs; }
 }
+// ---------- reading stats (StoryGraph style) ----------
+const RS_MOODS = ['adventurous', 'challenging', 'dark', 'emotional', 'funny', 'hopeful', 'informative', 'inspiring', 'lighthearted', 'mysterious', 'reflective', 'relaxing', 'sad', 'tense'];
+const RS_PACE = ['slow-paced', 'medium-paced', 'fast-paced'];
+function rsBars(rows, opts = {}) { // horizontal bars: rows [[label, n, tip]]
+  if (!rows.length) return '<p class="muted small">Nothing yet.</p>';
+  const max = Math.max(1, ...rows.map(r => r[1])), L = opts.L || 110, W = 340, bw = W - L - 34, rh = 22;
+  const body = rows.map((r, k) => { const y = k * rh, w = Math.max(2, bw * r[1] / max);
+    return `<g><title>${esc(r[2] || `${r[0]}: ${r[1]}`)}</title><text x="${L - 8}" y="${y + 15}" text-anchor="end" class="rs-l">${esc(r[0])}</text><rect x="${L}" y="${y + 4}" width="${w.toFixed(1)}" height="14" rx="4" class="rs-b"/><text x="${(L + w + 6).toFixed(1)}" y="${y + 15}" class="rs-v">${r[1]}</text></g>`; }).join('');
+  return gSvg(W, rows.length * rh + 4, body, opts.label || 'Bar chart');
+}
+function renderReadStats() {
+  if (!$('rs-body')) return;
+  const M = db.media || { items: [] }, cur = today().slice(0, 4), isRead = i => /^(Book|Play|Poem)$/.test(i.type) && i.status === 'Finished' && i.finished && i.pages;
+  const years = [...new Set(M.items.filter(isRead).map(i => i.finished.slice(0, 4)).concat([cur]))].sort().reverse();
+  const sel = $('rs-year'); if (!sel.options.length) { sel.innerHTML = years.map(y => `<option>${y}</option>`).join(''); sel.onchange = renderReadStats; }
+  const y = sel.value || cur, fin = M.items.filter(i => isRead(i) && i.finished.startsWith(y)).sort((a, b) => a.finished < b.finished ? -1 : 1);
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const pm = MON.map((_, m) => fin.filter(i => +i.finished.slice(5, 7) === m + 1)), pages = pm.map(a => a.reduce((s, i) => s + i.pages, 0)), tot = pages.reduce((a, b) => a + b, 0);
+  const goal = (((db.yearGoals || []).find(g => g.year === +y) || {}).goals || []).find(g => g.auto === 'pages'), per = goal ? goal.target / 12 : 0;
+  const nowM = y === cur ? +today().slice(5, 7) : 12, f0 = n => Math.round(n).toLocaleString('en-GB');
+  // pages per month
+  const W = 680, H = 210, L = 40, B = 34, T = 14, cw = (W - L - 8) / 12, yMax = Math.max(per * 1.25, ...pages, 100), sy = v => T + (H - T - B) * (1 - v / yMax);
+  let g = [0, 0.5, 1].map(f => { const v = Math.round(yMax * f / 50) * 50; return `<line x1="${L}" x2="${W - 4}" y1="${sy(v)}" y2="${sy(v)}" class="rs-grid"/><text x="${L - 6}" y="${sy(v) + 4}" text-anchor="end" class="rs-v">${f0(v)}</text>`; }).join('');
+  g += pages.map((v, m) => { const x = L + m * cw + 6, w = cw - 12, h = (H - T - B) * v / yMax, n = pm[m].length;
+    return `<g><title>${MON[m]} ${y}: ${f0(v)} pages${n ? ` (${pm[m].map(i => i.title).join(', ')})` : ''}</title><rect x="${x}" y="${T}" width="${w}" height="${H - T - B}" fill="transparent"/>` +
+      (v ? `<rect x="${x}" y="${(sy(v)).toFixed(1)}" width="${w}" height="${h.toFixed(1)}" rx="4" class="rs-b"/><text x="${x + w / 2}" y="${sy(v) - 4}" text-anchor="middle" class="rs-v">${f0(v)}</text>` : '') +
+      `<text x="${x + w / 2}" y="${H - B + 15}" text-anchor="middle" class="rs-l${m + 1 === nowM && y === cur ? ' rs-now' : ''}">${MON[m]}</text>${n ? `<text x="${x + w / 2}" y="${H - B + 28}" text-anchor="middle" class="rs-v">${n} ${n === 1 ? 'book' : 'books'}</text>` : ''}</g>`; }).join('');
+  if (per) g += `<line x1="${L}" x2="${W - 4}" y1="${sy(per)}" y2="${sy(per)}" class="rs-goal"/><text x="${L + 4}" y="${sy(per) - 5}" class="rs-v">goal pace ${f0(per)} a month</text>`;
+  const chart = gPanel('rs-pm', `Pages per month, ${y}`, gSvg(W, H, g, `Pages read per month in ${y}`),
+    `${f0(tot)} pages${goal ? ` of ${f0(goal.target)} (${Math.round(100 * tot / goal.target)}%)` : ''}. ${y === cur && nowM < 12 && goal ? `On an even pace you would have ${f0(per * (nowM - 1 + (+today().slice(8, 10)) / 31))} by now.` : ''}`, true);
+  // tiles
+  const rated = fin.filter(i => i.rating), days = fin.filter(i => i.started).map(i => Math.max(1, (parseD(i.finished) - parseD(i.started)) / 864e5 + 1));
+  const tiles = [[fin.length, 'Finished'], [f0(tot), 'Pages'], [rated.length ? (rated.reduce((a, i) => a + i.rating, 0) / rated.length).toFixed(2) : '-', 'Average rating'],
+    [fin.length ? f0(tot / fin.length) : '-', 'Average length'], [days.length ? f0(days.reduce((a, b) => a + b, 0) / days.length) : '-', 'Average days to read'],
+    [y === cur ? (tot / Math.max(1, (parseD(today()) - new Date(+y, 0, 1)) / 864e5 + 1)).toFixed(1) : (tot / 365).toFixed(1), 'Pages a day']];
+  // tags
+  const tags = i => (i.tags || '').split(',').map(t => t.trim().toLowerCase()).filter(Boolean), cnt = list => { const c = {}; list.forEach(t => c[t] = (c[t] || 0) + 1); return c; };
+  const all = fin.flatMap(tags), moods = cnt(all.filter(t => RS_MOODS.includes(t))), genres = cnt(all.filter(t => !RS_MOODS.includes(t) && !RS_PACE.includes(t) && !['curriculum', 'chekhov'].includes(t)));
+  const paceC = cnt(fin.map(i => tags(i).find(t => RS_PACE.includes(t))).filter(Boolean)), paceN = RS_PACE.reduce((a, k) => a + (paceC[k] || 0), 0);
+  const topN = (c, n) => Object.entries(c).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, n).map(([k, v]) => [k[0].toUpperCase() + k.slice(1), v, `${k}: ${v} of ${fin.length} books`]);
+  let pace = '<p class="muted small">Nothing yet.</p>';
+  if (paceN) { let x = 0; const PW = 320, cls = ['rs-p1', 'rs-p2', 'rs-p3'];
+    pace = gSvg(PW + 20, 64, RS_PACE.map((k, j) => { const n = paceC[k] || 0, w = PW * n / paceN; if (!n) return ''; const r = `<g><title>${k}: ${n}</title><rect x="${x + 1}" y="6" width="${Math.max(1, w - 2)}" height="22" rx="4" class="${cls[j]}"/><text x="${x + w / 2}" y="46" text-anchor="middle" class="rs-l">${k.replace('-paced', '')}</text><text x="${x + w / 2}" y="60" text-anchor="middle" class="rs-v">${Math.round(100 * n / paceN)}%</text></g>`; x += w; return r; }).join(''), 'Pace of books read'); }
+  const stars = [5, 4, 3, 2, 1].map(s => [`${s} star${s > 1 ? 's' : ''}`, rated.filter(i => Math.floor(i.rating) === s || (s === 1 && i.rating < 1)).length]).map(r => [r[0], r[1], `${r[0]} (including halves): ${r[1]}`]);
+  const lens = [['Under 200', 0, 199], ['200-299', 200, 299], ['300-399', 300, 399], ['400-499', 400, 499], ['500+', 500, 1e9]].map(([l, a, b]) => [l, fin.filter(i => i.pages >= a && i.pages <= b).length]);
+  $('rs-body').innerHTML = `<div class="stats rs-tiles">${tiles.map(t => `<div class="stat"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div><div class="gfx-grid">${chart}` +
+    gPanel('rs-moods', 'Moods', rsBars(topN(moods, 8), { label: 'Moods of books read' })) + gPanel('rs-pace', 'Pace', pace) +
+    gPanel('rs-genres', 'Genres', rsBars(topN(genres, 8), { label: 'Genres of books read' })) + gPanel('rs-stars', 'Star ratings', fin.length ? rsBars(stars, { label: 'Ratings given' }) : '<p class="muted small">Nothing yet.</p>') +
+    gPanel('rs-len', 'Book length (pages)', fin.length ? rsBars(lens, { label: 'Book lengths' }) : '<p class="muted small">Nothing yet.</p>') + '</div>' +
+    (y === cur && !fin.length ? `<p class="muted">Nothing finished yet in ${y}. Pick ${years[1] || 'another year'} above to see how these look.</p>` : '');
+}
 // ---------- journal: future log (bullet journal style) ----------
 // ---------- yearly goals: progress worked out from the rest of the site where it can be ----------
 function yearGoalRows(y) {
@@ -1561,7 +1612,7 @@ document.addEventListener('click', e => {
 
 function render() {
   document.querySelectorAll('.u').forEach(e => e.textContent = units);
-  renderStats(); renderNext(); renderChart(); renderTable(); renderProfile(); renderReview(); renderTrends(); renderHistory(); renderAnnual(); renderPlan(); renderMeals(); renderNutrition(); renderFoodLog(); renderShop(); renderFuelRecipes(); renderSupplements(); renderGarden(); renderPacking(); renderNT(); renderMedia(); renderOutfits(); renderCurriculum(); renderRoutines(); renderJournal(); renderYearGoals();
+  renderStats(); renderNext(); renderChart(); renderTable(); renderProfile(); renderReview(); renderTrends(); renderHistory(); renderAnnual(); renderPlan(); renderMeals(); renderNutrition(); renderFoodLog(); renderShop(); renderFuelRecipes(); renderSupplements(); renderGarden(); renderPacking(); renderNT(); renderMedia(); renderReadStats(); renderOutfits(); renderCurriculum(); renderRoutines(); renderJournal(); renderYearGoals();
   renderHome();
   Object.keys(COLS).forEach(renderCol);
 }
