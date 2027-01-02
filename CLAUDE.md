@@ -40,7 +40,7 @@ On the 1st of each month (starting 1 Jan 2027, which covers December 2026) the u
 - Mainly UK and Ireland. Add some European, Australian, New Zealand and rest-of-world artists. Keep US artists to a minimum.
 - An equal mix of male and female artists.
 - Pick interesting, unique, unusual and musically complex tracks.
-- Use a wide mix of genres. Always include some jazz, drum & bass, trance and art pop (user's request, 1 Jan 2027), alongside the rest.
+- Use a wide mix of genres. Always include some jazz, drum & bass, trance, art pop (user's request, 1 Jan 2027) and hip-hop, leaning UK hip-hop and grime (user's request, 2 Jan 2027), alongside the rest.
 - Only include tracks released that month where the date can be confirmed. Label any you couldn't date, and cite the sources.
 - Spotify: `create_playlist`, then `add_playlist_items`. If adding fails with a permissions error, the user reconnects the connector and asks again.
 
