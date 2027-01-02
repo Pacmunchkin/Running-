@@ -875,9 +875,14 @@ function outfitFigure(look) {
   const tp = (look.pieces || []).find(p => p.part === 'top') || {}, pid = 'pt' + (look.id || 'x');
   let defs = '';
   if (tp.pattern && tp.pattern.type === 'stripes') {
-    const C = tp.pattern.colours || [], h = 46;
+    const C = tp.pattern.colours || [];
+    if (tp.pattern.dense) { // irregular all-over stripes: each colour a band, with gaps of the base colour
+      const W = [3.5, 1.5, 2.5, 1, 3, 2], G = [2, 1.5, 3, 1.5, 2.5, 1]; let y = 0, r = '';
+      C.forEach((c, i) => { y += G[i % G.length]; const w = W[i % W.length]; r += `<rect x="0" y="${y}" width="12" height="${w}" fill="${c}"/>`; y += w; });
+      defs = `<pattern id="${pid}" width="12" height="${y}" patternUnits="userSpaceOnUse"><rect width="12" height="${y}" fill="${top}"/>${r}</pattern>`;
+    } else { const h = 46;
     defs = `<pattern id="${pid}" width="12" height="${h}" patternUnits="userSpaceOnUse"><rect width="12" height="${h}" fill="${top}"/>` +
-      C.map((c, i) => `<line x1="0" x2="12" y1="${6 + i * 5}" y2="${6 + i * 5}" stroke="${c}" stroke-width="${i % 2 ? 2.2 : 1.6}" stroke-dasharray="${i % 2 ? '2 1.5' : '3 1'}"/>`).join('') + '</pattern>';
+      C.map((c, i) => `<line x1="0" x2="12" y1="${6 + i * 5}" y2="${6 + i * 5}" stroke="${c}" stroke-width="${i % 2 ? 2.2 : 1.6}" stroke-dasharray="${i % 2 ? '2 1.5' : '3 1'}"/>`).join('') + '</pattern>'; }
   }
   const tf = defs ? `url(#${pid})` : top;
   let s = `<ellipse cx="100" cy="38" rx="21" ry="26" fill="${sk}"/><rect x="92" y="60" width="16" height="16" fill="${shade(sk, .9)}"/>`;
@@ -889,7 +894,8 @@ function outfitFigure(look) {
   // torso (top)
   s += `<path d="M62 86 Q100 74 138 86 L134 216 L66 216 Z" fill="${tf}"/>${tp.knit ? `<rect x="66" y="204" width="68" height="12" fill="${shade(top, .85)}"/>` : ''}<path d="M90 76 Q100 86 110 76" stroke="${shade(top, .7)}" fill="none" stroke-width="2"/>`;
   if (out) {
-    const o2 = shade(out, .8), o3 = shade(out, .65);
+    const o2 = shade(out, .8), o3 = shade(out, .65), op = (look.pieces || []).find(p => p.part === 'outer') || {};
+    if (op.hood) s += `<path d="M66 88 Q70 62 100 64 Q130 62 134 88 L124 90 Q100 74 76 90 Z" fill="${o3}"/>`;
     s += `<path d="M62 86 L40 100 L30 226 L48 230 L58 128 Z" fill="${out}"/><path d="M138 86 L160 100 L170 226 L152 230 L142 128 Z" fill="${o2}"/>` +
       `<ellipse cx="38" cy="236" rx="7" ry="10" fill="${sk}"/><ellipse cx="162" cy="236" rx="7" ry="10" fill="${sk}"/>` +
       `<path d="M62 84 L90 76 L88 232 L58 234 L56 120 Z" fill="${out}"/><path d="M138 84 L110 76 L112 232 L142 234 L144 120 Z" fill="${o2}"/>` +
@@ -897,6 +903,7 @@ function outfitFigure(look) {
       [112, 138, 164, 190, 214].map(y => `<circle cx="86" cy="${y}" r="2.4" fill="#d8d2c4"/>`).join('') +
       `<rect x="60" y="180" width="20" height="24" rx="2" fill="none" stroke="${o3}" stroke-width="1.5"/><rect x="117" y="180" width="22" height="24" rx="2" fill="none" stroke="${shade(out, .55)}" stroke-width="1.5"/>` +
       `<rect x="118" y="118" width="16" height="16" rx="2" fill="none" stroke="${shade(out, .55)}" stroke-width="1.2"/>`;
+    if (op.hood) s += `<path d="M86 82 L84 122 M114 82 L116 122" stroke="#d8d2c4" stroke-width="1.5"/><rect x="82" y="120" width="4" height="7" rx="2" fill="#efeae0"/><rect x="114" y="120" width="4" height="7" rx="2" fill="#efeae0"/>`;
   } else if (tp.sleeves === 'long') {
     s += `<path d="M62 86 L40 100 L32 222 L48 226 L58 128 Z" fill="${tf}"/><path d="M138 86 L160 100 L168 222 L152 226 L142 128 Z" fill="${tf}"/>` +
       `<path d="M32 214 L48 218 L48 228 L31 224 Z" fill="${shade(top, .85)}"/><path d="M168 214 L152 218 L152 228 L169 224 Z" fill="${shade(top, .8)}"/>` +
