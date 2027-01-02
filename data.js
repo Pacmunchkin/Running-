@@ -2413,7 +2413,12 @@ const SEED = {
       '', TOR,
       { title: 'Redcar and Cleveland - Split threshold 2 x 10 min', asc: 22, cal: 1048, cad: 169, moving: '1:04:55', best: '4:51',
       laps: [lap('Warm-up', '21:39', 2.50, '8:39', 131, 155, 158), lap('Threshold 1', '10:00', 2.03, '4:55', 168, 178, 186), lap('Recovery', '2:00', 0.16, '12:14', 146, 173, 120),
-        lap('Threshold 2', '10:00', 2.06, '4:51', 161, 172, 184), lap('Recovery', '2:00', 0.27, '7:25', 162, 167, 166), lap('Cool-down', '19:25', 2.50, '7:46', 150, 162, 168)] })
+        lap('Threshold 2', '10:00', 2.06, '4:51', 161, 172, 184), lap('Recovery', '2:00', 0.27, '7:25', 162, 167, 166), lap('Cool-down', '19:25', 2.50, '7:46', 150, 162, 168)] }),
+    run('2027-01-02', '09:32', 'Long', 14.26, '1:32:56', 141, 173,
+      'First long run of the half marathon build, Bath. Planned easy with the last 15 min steady; ran it as a progression instead: 1.9 km at 7:20/km (HR 115), 9.1 km at 6:51/km (HR 141), then the last 3.26 km at 5:07/km (HR 164, max 173), close to half marathon goal pace. The watch workout steps did not match the plan. 74 m of climbing. HR from 7 Dec is not comparable with earlier runs',
+      '', TOR,
+      { title: 'Bath and North East Somerset - Long run', asc: 74, cal: 1396, cad: 173, moving: '1:32:54', best: '4:26',
+      laps: [lap('Start', '14:00', 1.91, '7:20', 115, 132, 169), lap('Middle', '1:02:15', 9.09, '6:51', 141, 162, 172), lap('Fast finish', '16:41', 3.26, '5:07', 164, 173, 181)] }),
   ],
   goals: [
     { id: 'g1', event: 'Half marathon', distKm: 21.0975, race: 'Great Bristol Run', date: '2027-05-09', target: '1:45:00', notes: '' },
@@ -2509,6 +2514,12 @@ const SEED = {
     { id: 's74', date: '2026-12-30', km: 10, session: 'Split threshold: 2 x 10 min', details: 'On the watch (pace guide 4:40-5:00/km on the threshold steps). At the flat 1 km loop: 2.5 km warm-up with 2-3 strides, 2 x 10 min at threshold with 2 min jog, 2.5 km cool-down. Threshold by feel: a few words at a time, comfortably hard, not a race. About 4:45-4:55/km. Ignore HR. Jog the recovery rather than standing. Done: reps 4:55 and 4:51/km (2.03 and 2.06 km)', fuel: "Breakfast or lunch 2-3 h before. Carbs + protein after." },
     { id: 's75', date: '2026-12-31', session: 'Rest or easy 5 km', details: 'Optional easy 5 km', fuel: "Normal meals." },
     { id: 's76', date: '2027-01-01', session: 'Rest or yoga', details: 'Runners yoga, 20-30 min', fuel: "Normal meals." },
+    { id: 's77', date: '2027-01-02', km: 14, session: 'Long run 14 km', details: 'Easy (7:45-8:00/km), last 15 min steady. Done: 14.26 km in 1:32:56 (6:31/km) as a progression, last 3.26 km at 5:07/km', fuel: "Breakfast 2 h before. 2 gels (about 45 and 90 min). Carbs and protein after." },
+    { id: 's78', date: '2027-01-03', km: 5, session: 'Recovery run', details: '5-6 km very easy, full sentences. Keep it genuinely slow after the fast finish', fuel: "Normal meals." },
+    { id: 's79', date: '2027-01-04', km: 10, session: 'Split threshold: 3 x 5 min', details: 'At the flat 1 km loop: 2.5 km warm-up with strides, 3 x 5 min at threshold (about 4:45-5:00/km, a few words at a time), 1 min jog between, 2.5 km cool-down', fuel: "None during." },
+    { id: 's80', date: '2027-01-05', session: 'Rest', details: 'Rest', fuel: "Normal meals." },
+    { id: 's81', date: '2027-01-06', km: 10, session: '5 x 1.2 km at 10K effort', details: '2.5 km warm-up with strides, 5 x 1.2 km at about 4:20-4:30/km with 90 s jog, 2.5 km cool-down', fuel: "None during." },
+    { id: 's82', date: '2027-01-07', km: 5, session: 'Optional easy 5 km', details: 'Only if the legs feel fresh', fuel: "Normal meals." },
   ],
   estimates: [
     { date: '2026-09-09', vdot: 43.1, gap: { g1: 1.136, g2: 1.052, g3: 1.014 }, est: { g1: [7020, 7140], g2: [2925, 3000], g3: [1370, 1385] },
